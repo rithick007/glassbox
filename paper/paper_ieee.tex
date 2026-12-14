@@ -1,0 +1,67 @@
+% Glass Box: focused six-page IEEE conference build.
+%
+% Requires IEEEtran.cls and IEEEtran.bst (bundled with TeX Live and MacTeX;
+% on Overleaf choose the "IEEE Conference" template and drop these files in).
+%
+% Build:
+%   python paper/make_tables.py --wide     # -> paper/tables_ieee/, table* env
+%   python scripts/fig_scope_effect.py
+%   latexmk -cd -pdf paper/paper_ieee.tex
+%
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+
+% Keep template labels while avoiding dash punctuation in the prose block.
+\makeatletter
+\patchcmd{\abstract}{---}{:\ }{}{}
+\patchcmd{\IEEEkeywords}{---}{:\ }{}{}
+\makeatother
+
+% Compatibility aliases for imported author-year citation commands.
+\providecommand{\citep}[1]{}\renewcommand{\citep}[1]{\cite{#1}}
+\providecommand{\citet}[1]{}\renewcommand{\citet}[1]{\cite{#1}}
+
+\def\tabledir{tables_ieee}
+\newcommand{\figwidth}{\columnwidth}
+
+\begin{document}
+
+\title{Faithfulness Depends on What Is Ablated:\\
+A Controlled Study of Transformer-Circuit Scope}
+
+\author{\IEEEauthorblockN{Rithick Bharathwaj S and Rohit Kesav Jegadeesan}
+\IEEEauthorblockA{Department of Computer Science and Engineering\\
+Chennai Institute of Technology, Chennai, Tamil Nadu, India}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract_ieee_6page}
+\end{abstract}
+
+\begin{IEEEkeywords}
+mechanistic interpretability, explainable artificial intelligence,
+transformer circuits, causal ablation, faithfulness evaluation
+\end{IEEEkeywords}
+
+\input{body_ieee_6page}
+
+% Allow references to follow the conclusion without a forced page break.
+{\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+}
+
+\end{document}

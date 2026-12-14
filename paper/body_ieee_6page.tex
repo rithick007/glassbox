@@ -1,0 +1,524 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Mechanistic interpretability seeks causal explanations of how a language model
+implements a behaviour. A transformer circuit is typically presented as a set
+of attention heads, MLPs, or connections that is sufficient or necessary for a
+measured output \cite{wang2022,conmy2023}. These claims are tested through
+counterfactual intervention: components inside or outside the proposed circuit
+are replaced, and the resulting change in behaviour is quantified.
+
+This evaluation contains an underspecified choice. A sufficiency test ablates
+the components outside a proposed circuit, but published analyses do not use a
+uniform definition of that complement. Some ablate only attention heads; others include
+MLP blocks in the complement \cite{miller2024}. These protocols do not estimate
+the same quantity. When MLPs remain active under a heads-only scope, their
+contribution is credited implicitly to the retained circuit.
+
+Prior robustness work identifies methodological variation in circuit metrics
+but does not isolate the ablatable component universe while fixing the circuit,
+prompts, corruption, metric, and intervention \cite{miller2024}. Recent work
+likewise studies circuit non-uniqueness, evaluation granularity, and transfer
+without performing this matched scope comparison
+\cite{bayatmakou2026,quirke2026}. The central question is whether the reported
+faithfulness of an unchanged circuit can be altered solely by changing which
+component families are eligible for ablation.
+
+A controlled measurement across three tasks and two circuit sources finds a
+material change in all 24 standard GPT-2 comparisons when MLPs enter the
+ablatable set. An MLP0 control tests the strongest alternative explanation,
+and direct-logit attribution with cumulative restoration identifies how the
+remaining MLPs contribute. The predicted direction is then evaluated on a
+second architecture. The result motivates a reporting requirement rather than
+a new metric: every faithfulness value should specify its ablation scope.
+
+\section{Related Work}
+\label{sec:related}
+
+Circuit analysis has progressed from identifying interpretable attention heads
+to evaluating complete mechanisms. Wang et al. recover an IOI circuit of 26
+attention heads and validate it through causal interventions \cite{wang2022}.
+Conmy et al. automate circuit discovery
+with ACDC and make the retained computational subgraph an explicit object
+\cite{conmy2023}. Later work distinguishes structural overlap from behavioural
+faithfulness and develops faster attribution-based discovery methods
+\cite{hanna2024,syed2023}. These studies establish the intervention framework used here,
+but they do not hold every factor fixed while changing the component universe
+available to the intervention.
+
+Miller et al. provide the closest methodological analysis \cite{miller2024}.
+They show that circuit-faithfulness conclusions depend on the ablation value,
+metric, granularity, and whether one evaluates a circuit or its complement.
+Their survey also reveals that published implementations disagree over whether
+MLPs are represented. However, their controlled experiments vary multiple
+choices and focus primarily on ablation values and node-versus-edge scoring.
+Ablation \emph{direction} is distinct from ablation \emph{scope}:
+sufficiency and necessity decide which side of a circuit is intervened upon,
+whereas scope defines the universe from which either side is formed.
+
+Bayat Makou et al. show that structurally different circuits may realize the
+same mechanism and that source-level and edge-level evaluation can disagree
+\cite{bayatmakou2026}. Quirke demonstrates
+that heads satisfying necessity, decodability, and reversibility may fail to
+transfer between prompts \cite{quirke2026}. These findings question the
+uniqueness and generality of circuit claims; neither isolates MLP inclusion in
+the ablatable complement. MIB introduces a common evaluation vocabulary that
+includes both head and MLP nodes \cite{mueller2025}. The present contribution
+is narrower than a new discovery algorithm: it measures one uncontrolled
+variable in the evaluation itself.
+
+\section{Faithfulness and Ablation Scope}
+\label{sec:formalization}
+
+Let $C\subseteq\mathcal{A}$ be a proposed circuit, where $\mathcal{A}$ is the
+set of components that the evaluator permits an intervention to replace. Let
+$m(\cdot)$ denote a behavioural metric and $\operatorname{abl}(S)$ a forward
+pass in which all components in $S$ receive counterfactual activations. The
+normalized sufficiency and necessity scores are
+\begin{align}
+\operatorname{suff}(C;\mathcal{A})
+ &= \frac{m(\operatorname{abl}(\mathcal{A}\setminus C))
+          -m(\operatorname{abl}(\mathcal{A}))}
+         {m(\varnothing)-m(\operatorname{abl}(\mathcal{A}))}, \\
+\operatorname{nec}(C;\mathcal{A})
+ &= \frac{m(\varnothing)-m(\operatorname{abl}(C))}
+         {m(\varnothing)-m(\operatorname{abl}(\mathcal{A}))}.
+\end{align}
+The notation makes the dependence on $\mathcal{A}$ explicit. The conventional
+interpretation assigns $0$ to the fully ablated reference and $1$ to the intact
+model. Under $\mathcal{A}_{H}$, only attention heads are ablatable and all MLPs
+remain active. Under $\mathcal{A}_{H+M}$, both families are ablatable. Changing
+$\mathcal{A}$ modifies both the circuit complement and the normalization
+reference; comparing scores without reporting it is therefore ill-posed.
+
+MIB treats attention heads and MLPs as separate node types, which corresponds
+to the wider scope \cite{mueller2025}. This differs from head-only evaluation
+used for several interpretable circuits. Different scientific questions may
+justify different scopes, but the component universe must be explicit. The
+experiment tests whether that choice changes the result.
+
+\section{Experimental Design}
+\label{sec:method}
+
+\subsection{Models, Tasks, and Circuits}
+Experiments use GPT-2-small and Pythia-160M through TransformerLens
+\cite{nanda2022}. Both have 12 layers and 12 attention heads; GPT-2 places
+attention and MLP sublayers in series, whereas Pythia uses parallel residual
+branches. All gradient-dependent analyses run on CPU because cross-process
+gradient orderings were not reproducible on the tested Apple MPS backend.
+
+The tasks are indirect-object identification (IOI), greater-than comparison
+\cite{hanna2023}, and acronym prediction \cite{garciacarrasco2024}. They use
+different behavioural mechanisms, reducing the risk that a shared effect is a
+property of one prompt family. Prompt generators are seeded, tokenization is
+validated, and every task is screened before intervention. In the saved grids,
+two-candidate accuracy is at least $0.98$ and the clean--corrupt logit gap
+is at least $0.94$ after rounding. Where both answer positions occur, their
+accuracy gap is at most four percentage points.
+
+GPT-2 experiments evaluate published circuits when available and task-specific
+eight-component circuits ranked by integrated-gradient attribution
+\cite{hanna2024}. The canonical IOI name-mover circuit contains L9H9, L9H6,
+and L10H0. Pythia has no directly comparable published head circuit, so the
+cross-model analysis matches only the discovered-circuit condition.
+
+\subsection{Matched Protocol}
+The standard protocol fixes corrupt activation replacement and logit
+difference. The matched comparison is repeated for each task-specific
+template set and corruption. Each
+configuration uses the same 64 prompt pairs under $\mathcal{A}_{H}$ and
+$\mathcal{A}_{H+M}$. Bootstrap intervals resample prompt pairs. The complete
+GPT-2 grid contains 576 cells over task, circuit, template set, corruption,
+scope, metric, and ablation policy; the primary inference uses only matched
+standard-protocol cells and does not average across corruptions whose scores
+can change sign.
+
+An all-MLP retention control tests whether the heads-only score returns when
+the newly ablated family is restored. Four scopes separate MLP0 from the
+remaining MLPs. Direct-logit attribution, single-MLP necessity, and cumulative
+restoration then distinguish direct answer writing from a distributed pathway
+that enables attention.
+
+\subsection{Statistical Analysis}
+The primary unit is a matched prompt pair under a fixed configuration.
+Sufficiency is normalized for each prompt pair using the intact-model,
+circuit-only and fully ablated scores under the given scope. The cell score
+is the mean of these per-pair scores, with 95\% intervals from resampling the
+pairs with replacement. Scope effects are summarized by the median and range
+because the sign can depend on the corruption. The $0.2$ cutoff describes
+the magnitude of observed changes.
+
+The wider grid serves diagnostic rather than confirmatory purposes. Main and
+two-way interaction effects are computed over the same factorial cells to test
+whether averaging across rarely used protocols conceals a conditional scope
+effect. Exact activation patching is retained as the causal reference for
+attribution-derived circuits. Model families are not treated as random samples
+from all architectures; the Pythia experiment is directional replication, not
+population-level generalization.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Scope Changes Sufficiency}
+Table~\ref{tab:scope_compact} reports the canonical matched comparisons. Every
+one of the 24 task$\times$circuit$\times$template$\times$corruption
+configurations changes by more than $0.2$; the median absolute change is
+$0.584$ (range $0.205$ to $1.292$). Twenty of 24 comparisons decrease under the
+wider scope. The four increases occur only where the heads-only score is
+already negative, so widening the scope moves an uninterpretable value toward
+zero rather than making a functioning circuit appear stronger.
+
+\begin{table}[t]
+\caption{Standard-protocol sufficiency. $H$: heads only; $H{+}M$: heads and
+MLPs. Values use canonical templates and the reported corruption.}
+\label{tab:scope_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrr}
+\toprule
+Task & Circuit & $H$ & $H{+}M$ & $|\Delta|$ \\
+\midrule
+Acronym & EAP-IG-8 & .831 & .387 & .444 \\
+Greater & EAP-IG-8 & .565 & .322 & .244 \\
+Greater & Published & .796 & .004 & .792 \\
+IOI & EAP-IG-8 & 1.370 & .834 & .536 \\
+IOI & Published & .828 & .095 & .733 \\
+IOI & Name movers & 1.071 & .012 & 1.059 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The canonical name-mover circuit illustrates the difference. Its
+sufficiency is $1.071$ (95\% bootstrap interval $[1.000,1.142]$) when only
+other heads are ablatable and $0.012$ ($[0.006,0.018]$) when MLPs are also
+ablated. The first result supports an approximately complete circuit; the
+second attributes only about one percent of the normalized behaviour to the
+same three heads. Adding all MLPs to the retained circuit restores $1.071$,
+localizing the difference to the components introduced by the wider scope.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../outputs/faithfulness_grid/scope_effect.png}
+\caption{Matched sufficiency under the two ablation scopes. Each line fixes
+the task, circuit, prompts, corruption, metric, and replacement rule.}
+\label{fig:scope}
+\end{figure}
+
+\subsection{Scope Effect Beyond MLP0}
+MLP0 can act as an extended token embedding in GPT-2 \cite{wang2022}; ablating
+it may therefore damage the input rather than remove a later computation. The
+decomposition in Table~\ref{tab:mlp0_compact} confirms that this objection is
+substantive but insufficient. MLP0 alone reproduces the full collapse for the
+name-mover circuit. However, holding MLP0 fixed and ablating the other eleven
+MLPs still reduces sufficiency from $1.071$ to $0.565$
+($[0.525,0.608]$), a decrease of $0.505$. Across all six task-circuit pairs,
+the corresponding decrease ranges from $0.155$ to $0.505$.
+
+\begin{table}[t]
+\caption{Scope decomposition. $M_0$: only MLP0 ablatable; $M_{1:11}$: all
+MLPs except MLP0 ablatable.}
+\label{tab:mlp0_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llrrrr}
+\toprule
+Task & Circuit & None & $M_0$ & $M_{1:11}$ & All \\
+\midrule
+IOI & EAP-IG-8 & .090 & .000 & -.065 & .004 \\
+IOI & Published & .828 & .003 & .439 & .095 \\
+IOI & Name movers & 1.071 & .012 & .565 & .012 \\
+Greater & EAP-IG-8 & .555 & .555 & .135 & .135 \\
+Greater & Published & .796 & .009 & .473 & .004 \\
+Acronym & EAP-IG-8 & .831 & .831 & .387 & .387 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Distributed MLP Support for Attention Heads}
+Direct-logit attribution assigns $12.2\%$ of the name-mover task's direct
+answer-logit effect to the twelve MLPs, compared with $87.8\%$ for attention
+heads. Removing the MLPs nevertheless reduces sufficiency almost to zero. L0MLP is the strongest
+single MLP by necessity ($0.863$), while the next value is only $0.036$.
+Restoring MLPs cumulatively increases sufficiency from $0.012$ to $0.565$ with
+one MLP, $0.734$ with four, $0.915$ with eight, and $1.071$ with all twelve;
+nine are required to recover 90\% of the heads-only score. Attention heads
+perform the visible token movement but depend on a distributed MLP
+pathway. A heads-only circuit can appear complete precisely because the omitted
+MLPs remain active in every reference condition.
+
+\begin{table}[t]
+\caption{Mechanism measurements for IOI name movers ($n=64$).}
+\label{tab:mechanism_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lr}
+\toprule
+Measurement & Value \\
+\midrule
+MLP share of direct logit effect & 12.2\% \\
+Most necessary MLP & L0MLP (.863) \\
+Second-most necessary MLP & L1MLP (.036) \\
+No MLPs restored & .012 \\
+One MLP restored & .565 \\
+Four MLPs restored & .734 \\
+Eight MLPs restored & .915 \\
+All twelve restored & 1.071 \\
+MLPs required for 90\% recovery & 9/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Directional Replication on Pythia-160M}
+The matched discovered-circuit comparison tests an architectural prediction.
+If MLPs matter partly because they consume attention outputs, scope should have
+a larger effect in serial GPT-2 blocks than in parallel Pythia blocks.
+Table~\ref{tab:crossmodel_compact} supports this prediction. The heads-only
+score is higher in all 12 Pythia comparisons, but the median absolute change is
+$0.134$, compared with $0.427$ for the matched GPT-2 circuit. The replication
+supports the direction of the methodological effect; two small models do not
+establish a scaling law.
+
+\begin{table}[t]
+\caption{Matched scope effect for the discovered circuit. Falls counts
+comparisons in which sufficiency decreases under the wider scope.}
+\label{tab:crossmodel_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcrrr}
+\toprule
+Model & Block & $n$ & Median $|\Delta|$ & Falls \\
+\midrule
+GPT-2-small & Serial & 12 & .427 & 10/12 \\
+Pythia-160M & Parallel & 12 & .134 & 12/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity to Granularity and Protocol}
+\label{sec:robustness}
+Two analyses test whether the primary result depends on the chosen summary.
+Edge attribution scores 11,298 directed connections into query, key,
+value, and MLP-input slots. MLPs are incident to 96\%, 92\%, and 100\% of the
+top 25 edges for IOI, greater-than, and acronym prediction, respectively.
+Circuits induced by these edges retain scope changes of $0.230$, $0.034$, and
+$0.161$. The smaller greater-than value prevents a universal magnitude claim,
+but the effect does not disappear when the representation changes from nodes
+to edges.
+
+\begin{table}[t]
+\caption{Edge-derived circuits under the two scopes. MLP-inc. is the share
+of top-25 edges incident to an MLP.}
+\label{tab:edges_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Task & MLP-inc. & Heads & Heads+MLPs & $|\Delta|$ \\
+\midrule
+IOI & 96\% & 1.553 & 1.323 & .230 \\
+Greater-than & 92\% & .813 & .779 & .034 \\
+Acronym & 100\% & .931 & .770 & .161 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A factorial variance decomposition explains why scope may be missed by
+a broad robustness grid. For sufficiency, scope explains only 3.5\% of total
+variance as a main effect, behind ablation policy (12.7\%), corruption (12.6\%),
+task (11.3\%), and circuit (6.4\%). The scope-by-circuit interaction explains
+5.4\%, exceeding the scope main effect. Under zero and mean replacement, most
+circuits score near zero under either scope; averaging those cells with the
+standard corrupt-patching protocol dilutes the effect. Scope is therefore not
+the dominant factor overall, but it changes the scientific verdict in the
+protocol used for the primary claim.
+
+\begin{table}[t]
+\caption{Largest sufficiency factors in the 576-cell grid.}
+\label{tab:variance_compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Factor & Variance explained \\
+\midrule
+Ablation policy & 12.7\% \\
+Corruption & 12.6\% \\
+Task & 11.3\% \\
+Circuit & 6.4\% \\
+Scope $\times$ circuit & 5.4\% \\
+Scope & 3.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Implications and Limitations}
+\label{sec:discussion}
+
+Every sufficiency or necessity result should state $\mathcal{A}$. The widest
+defensible scope is preferable; when MLP0 is contested, both the full and
+all-but-MLP0 variants should be reported. Circuit comparisons also require
+aligned component scope, corruption, replacement, metric, and normalization.
+A value of $1.07$ under a heads-only
+protocol is not directly comparable with the same circuit evaluated by a
+benchmark that treats MLPs as ablatable nodes.
+
+The normalization also requires care. Across the full grid, 37.7\% of
+sufficiency values fall outside $[0,1]$: 29.0\% are negative and 8.7\% exceed
+one. These values are algebraically valid, but they cannot be interpreted as a
+fraction of behaviour explained. This observation does not create the scope
+effect; it clarifies why a numerical difference cannot be judged independently
+of the clean-to-reference denominator. Reports should include unnormalized
+behavioural quantities or the reference scores needed to reconstruct the
+normalization.
+
+The causal interpretation is also narrower than a decomposition of the output
+logit. A circuit can be sufficient under one reference distribution yet omit
+components that prepare, route, or stabilize its inputs. The direct-logit and
+cumulative-restoration results exhibit this distinction: MLPs contribute little
+along the final answer direction, but their joint removal prevents the retained
+heads from reproducing the intact behaviour. Faithfulness should therefore be
+read as a property of $(C,\mathcal{A},m,\text{intervention},\text{data})$, not
+as an intrinsic property of $C$. This formulation also clarifies why the two
+reported scores are not contradictory. Each is internally valid for its own
+counterfactual reference; the error arises only when their protocols are
+treated as interchangeable.
+
+Table~\ref{tab:reporting} gives a minimal disclosure standard. These fields are
+sufficient to diagnose most cross-paper incompatibilities exposed by the
+experiment. Reporting the
+raw clean and reference metrics is especially important when the normalized
+score falls outside $[0,1]$ or its denominator is small. A benchmark may impose
+one fixed policy, but an individual study should still state it so that the
+benchmark result can be compared with earlier literature.
+
+\begin{table}[t]
+\caption{Minimum information required with a faithfulness score.}
+\label{tab:reporting}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lp{4.3cm}}
+\toprule
+Field & Required disclosure \\
+\midrule
+Components & Ablatable families and granularity \\
+Reference & Clean, corrupt, and fully ablated metrics \\
+Intervention & Zero, mean, resample, or corrupt replacement \\
+Metric & Logit/probability target and normalization \\
+Data & Prompt source, count, corruption, and split \\
+Execution & Model revision, seed, backend, and precision \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Consequences for Discovery and Tooling}
+Scope affects more than the evaluation of a circuit after discovery. An
+automated method that searches only over heads and is then scored under
+$\mathcal{A}_{H}$ can obtain a high value while relying on every MLP in the
+model. The resulting score demonstrates that the selected heads are useful in
+the presence of an intact MLP pathway; it does not establish that the heads
+constitute the full mechanism. Conversely, a search over $\mathcal{A}_{H+M}$
+faces a larger candidate space and may require interaction-aware selection
+because individual MLP necessity is a poor proxy for their cumulative effect.
+Comparisons between discovery algorithms should therefore align both their
+candidate universes and their evaluation scopes.
+
+The same issue applies to interactive interpretability tools. An action that
+ablates all components outside a circuit should expose the families included,
+display the intact and fully ablated reference values, and preserve the setting
+in exported results. Existing visual analytics and agent-based explanation
+systems already automate parts of this workflow \cite{aflalo2022,khan2026}, so
+their outputs need to retain the experiment settings. Silent defaults are particularly risky in educational
+interfaces because a visually coherent circuit diagram can make an
+under-specified score appear definitive. In the accompanying workbench, scope
+is a first-class control shared by the interface, API schema, experiment
+configuration, and stored artifact. This design does not validate the research
+claim by itself; it prevents the implementation from concealing the variable
+the claim investigates.
+
+Benchmark designers face a related trade-off. A single mandated scope improves
+comparability but may encode a controversial treatment of embedding-adjacent
+components such as MLP0. A benchmark can resolve this by defining a
+primary wide scope and a declared sensitivity variant, rather than allowing
+each submission to select an undocumented complement. Leaderboards should not
+mix scores produced under different $\mathcal{A}$ values, even when the model,
+task, and circuit identifiers are identical.
+
+% Enable final-page column balancing while still in the first column.
+\balance
+\subsection{Negative Evidence}
+Several observations constrain the conclusion. Four of the 24 GPT-2 matched
+comparisons move upward rather than downward; all begin from negative
+heads-only sufficiency. The edge-level effect on greater-than is only $0.034$,
+and the Pythia range includes a near-zero case despite perfect directional
+agreement in the matched set. MLP0 alone also explains the full collapse
+of the canonical name-mover circuit, even though the all-but-MLP0 control
+retains a substantial effect. These outcomes rule out claims that widening the
+scope always produces a large decrease, that the magnitude is architecture
+invariant, or that MLP0 is irrelevant. The supported claim is conditional and
+precise: ablation scope can reverse the interpretation of a circuit and must be
+reported for the score to be comparable.
+
+Generality is limited by the model scale, task design, circuit availability,
+and component granularity. The models have at most 160M parameters; larger and
+instruction-tuned architectures remain untested. The tasks are
+structured diagnostic behaviours rather than open-ended generation. Pythia is
+matched only on discovered circuits because no published head-level analogue
+is available. Finally, the study compares two coarse component universes;
+query, key, value, and neuron-level scopes may reveal additional interactions.
+These restrictions limit generalization but do not weaken the matched causal
+claim within the tested configurations.
+
+Internal validity is threatened by implementation errors in hook selection,
+component enumeration, batch-mean replacement, and prompt corruption. The
+engine and experiment scripts share a typed component vocabulary. The web
+editor selects heads and exposes scope separately. Regression tests check
+the effects of MLP inclusion. Mean replacement preserves token position,
+paired examples are not
+shuffled independently, and the all-MLP restoration control confirms that the
+lost score is recoverable through the newly ablated family. Construct validity
+remains bounded because sufficiency is one counterfactual definition: a high
+value does not show that a circuit is unique, minimal, or semantically
+interpretable.
+
+Reproducibility is treated as part of the result. Dependencies are pinned,
+prompt generation is seeded, gradient analyses are CPU-guarded, and all tables
+are generated from versioned JSON artifacts. The full 576-cell grid runs on an
+8\,GB Apple-Silicon laptop. No official MIB score is claimed; only structural
+export compatibility has been verified.
+
+The CPU guard follows an observed failure mode. Forward passes were identical
+across fresh processes on the tested Apple MPS backend, while gradient-derived
+rankings were not. Because a ranking change can seed a different circuit, all
+reported gradient experiments were rerun on CPU and the session rejects MPS
+for gradient methods unless an explicit override is supplied. This is an
+engineering control, not evidence that every Apple or framework version shares
+the defect.
+
+The next experiment should test whether the effect persists beyond small base
+models. A credible extension would preregister at least one serial and one
+parallel architecture at larger scale, use circuits obtained by both published
+mechanisms and automated discovery, and retain identical prompt pairs across
+scope conditions. It should report prompt-level uncertainty, raw behavioural
+metrics, memory and runtime, and any configuration excluded by a viability
+screen. Instruction tuning should be analysed separately because it changes
+both the task distribution and the internal representation; combining base and
+instruction-tuned models in one pooled estimate would obscure that distinction.
+Independent reproduction would provide stronger evidence than further post-hoc
+axes in the present grid.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Transformer-circuit faithfulness depends materially on the component universe
+outside the retained circuit. Changing only that universe reverses the
+interpretation of a canonical circuit. The effect remains after an MLP0
+control, is consistent with a distributed MLP pathway, and has the predicted
+direction in a second architecture. Ablation scope is therefore part of the
+metric definition and should accompany every reported faithfulness score.

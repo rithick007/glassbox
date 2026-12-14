@@ -1,0 +1,68 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Model weights & caches ---
+.cache/
+*.pt
+*.ckpt
+*.safetensors
+
+# --- Research outputs ---
+# Keep compact JSON evidence in version control so every paper table and claim
+# can be regenerated from a fresh clone. Figures and logs remain disposable.
+outputs/**
+!outputs/
+!outputs/**/
+!outputs/**/*.json
+!outputs/MANIFEST.sha256
+!outputs/.gitkeep
+/outputs/agent_discovery/
+/runs/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+/tmp/
+/.claude/
+/CLAUDE.md
+/Docs/*.pdf
+/Docs/*.docx
+/Docs/PROJECT_AUDIT_REPORT.md
+/Final Review Deliverables/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Node / frontend (added in Week 3) ---
+node_modules/
+frontend/dist/
+
+# --- Paper build artifacts (tables are regenerated from outputs/) ---
+paper/tables/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+paper/*.docx
+paper/ICAAIC_2027_*.md
+paper/tools/
+.gstack/
+
+# API keys — never committed.
+.env
+.env.*

@@ -1,0 +1,586 @@
+{
+ "cfg": {
+  "n_layers": 12,
+  "n_heads": 12,
+  "parallel_attn_mlp": false,
+  "d_model": 768
+ },
+ "nodes": {
+  "input": {
+   "in_graph": true
+  },
+  "a0.h0": {
+   "in_graph": false
+  },
+  "a0.h1": {
+   "in_graph": false
+  },
+  "a0.h2": {
+   "in_graph": false
+  },
+  "a0.h3": {
+   "in_graph": false
+  },
+  "a0.h4": {
+   "in_graph": false
+  },
+  "a0.h5": {
+   "in_graph": false
+  },
+  "a0.h6": {
+   "in_graph": false
+  },
+  "a0.h7": {
+   "in_graph": false
+  },
+  "a0.h8": {
+   "in_graph": false
+  },
+  "a0.h9": {
+   "in_graph": false
+  },
+  "a0.h10": {
+   "in_graph": false
+  },
+  "a0.h11": {
+   "in_graph": false
+  },
+  "m0": {
+   "in_graph": true
+  },
+  "a1.h0": {
+   "in_graph": false
+  },
+  "a1.h1": {
+   "in_graph": false
+  },
+  "a1.h2": {
+   "in_graph": false
+  },
+  "a1.h3": {
+   "in_graph": false
+  },
+  "a1.h4": {
+   "in_graph": false
+  },
+  "a1.h5": {
+   "in_graph": false
+  },
+  "a1.h6": {
+   "in_graph": false
+  },
+  "a1.h7": {
+   "in_graph": false
+  },
+  "a1.h8": {
+   "in_graph": false
+  },
+  "a1.h9": {
+   "in_graph": false
+  },
+  "a1.h10": {
+   "in_graph": false
+  },
+  "a1.h11": {
+   "in_graph": false
+  },
+  "m1": {
+   "in_graph": true
+  },
+  "a2.h0": {
+   "in_graph": false
+  },
+  "a2.h1": {
+   "in_graph": false
+  },
+  "a2.h2": {
+   "in_graph": false
+  },
+  "a2.h3": {
+   "in_graph": false
+  },
+  "a2.h4": {
+   "in_graph": false
+  },
+  "a2.h5": {
+   "in_graph": false
+  },
+  "a2.h6": {
+   "in_graph": false
+  },
+  "a2.h7": {
+   "in_graph": false
+  },
+  "a2.h8": {
+   "in_graph": false
+  },
+  "a2.h9": {
+   "in_graph": false
+  },
+  "a2.h10": {
+   "in_graph": false
+  },
+  "a2.h11": {
+   "in_graph": false
+  },
+  "m2": {
+   "in_graph": true
+  },
+  "a3.h0": {
+   "in_graph": false
+  },
+  "a3.h1": {
+   "in_graph": false
+  },
+  "a3.h2": {
+   "in_graph": false
+  },
+  "a3.h3": {
+   "in_graph": false
+  },
+  "a3.h4": {
+   "in_graph": false
+  },
+  "a3.h5": {
+   "in_graph": false
+  },
+  "a3.h6": {
+   "in_graph": false
+  },
+  "a3.h7": {
+   "in_graph": false
+  },
+  "a3.h8": {
+   "in_graph": false
+  },
+  "a3.h9": {
+   "in_graph": false
+  },
+  "a3.h10": {
+   "in_graph": false
+  },
+  "a3.h11": {
+   "in_graph": false
+  },
+  "m3": {
+   "in_graph": true
+  },
+  "a4.h0": {
+   "in_graph": false
+  },
+  "a4.h1": {
+   "in_graph": false
+  },
+  "a4.h2": {
+   "in_graph": false
+  },
+  "a4.h3": {
+   "in_graph": false
+  },
+  "a4.h4": {
+   "in_graph": false
+  },
+  "a4.h5": {
+   "in_graph": false
+  },
+  "a4.h6": {
+   "in_graph": false
+  },
+  "a4.h7": {
+   "in_graph": false
+  },
+  "a4.h8": {
+   "in_graph": false
+  },
+  "a4.h9": {
+   "in_graph": false
+  },
+  "a4.h10": {
+   "in_graph": false
+  },
+  "a4.h11": {
+   "in_graph": false
+  },
+  "m4": {
+   "in_graph": false
+  },
+  "a5.h0": {
+   "in_graph": false
+  },
+  "a5.h1": {
+   "in_graph": false
+  },
+  "a5.h2": {
+   "in_graph": false
+  },
+  "a5.h3": {
+   "in_graph": false
+  },
+  "a5.h4": {
+   "in_graph": false
+  },
+  "a5.h5": {
+   "in_graph": false
+  },
+  "a5.h6": {
+   "in_graph": false
+  },
+  "a5.h7": {
+   "in_graph": false
+  },
+  "a5.h8": {
+   "in_graph": false
+  },
+  "a5.h9": {
+   "in_graph": false
+  },
+  "a5.h10": {
+   "in_graph": false
+  },
+  "a5.h11": {
+   "in_graph": false
+  },
+  "m5": {
+   "in_graph": true
+  },
+  "a6.h0": {
+   "in_graph": false
+  },
+  "a6.h1": {
+   "in_graph": false
+  },
+  "a6.h2": {
+   "in_graph": false
+  },
+  "a6.h3": {
+   "in_graph": false
+  },
+  "a6.h4": {
+   "in_graph": false
+  },
+  "a6.h5": {
+   "in_graph": false
+  },
+  "a6.h6": {
+   "in_graph": false
+  },
+  "a6.h7": {
+   "in_graph": false
+  },
+  "a6.h8": {
+   "in_graph": false
+  },
+  "a6.h9": {
+   "in_graph": false
+  },
+  "a6.h10": {
+   "in_graph": false
+  },
+  "a6.h11": {
+   "in_graph": false
+  },
+  "m6": {
+   "in_graph": false
+  },
+  "a7.h0": {
+   "in_graph": false
+  },
+  "a7.h1": {
+   "in_graph": false
+  },
+  "a7.h2": {
+   "in_graph": false
+  },
+  "a7.h3": {
+   "in_graph": false
+  },
+  "a7.h4": {
+   "in_graph": false
+  },
+  "a7.h5": {
+   "in_graph": false
+  },
+  "a7.h6": {
+   "in_graph": false
+  },
+  "a7.h7": {
+   "in_graph": false
+  },
+  "a7.h8": {
+   "in_graph": false
+  },
+  "a7.h9": {
+   "in_graph": false
+  },
+  "a7.h10": {
+   "in_graph": true
+  },
+  "a7.h11": {
+   "in_graph": false
+  },
+  "m7": {
+   "in_graph": false
+  },
+  "a8.h0": {
+   "in_graph": false
+  },
+  "a8.h1": {
+   "in_graph": false
+  },
+  "a8.h2": {
+   "in_graph": false
+  },
+  "a8.h3": {
+   "in_graph": false
+  },
+  "a8.h4": {
+   "in_graph": false
+  },
+  "a8.h5": {
+   "in_graph": false
+  },
+  "a8.h6": {
+   "in_graph": false
+  },
+  "a8.h7": {
+   "in_graph": false
+  },
+  "a8.h8": {
+   "in_graph": false
+  },
+  "a8.h9": {
+   "in_graph": false
+  },
+  "a8.h10": {
+   "in_graph": false
+  },
+  "a8.h11": {
+   "in_graph": true
+  },
+  "m8": {
+   "in_graph": true
+  },
+  "a9.h0": {
+   "in_graph": false
+  },
+  "a9.h1": {
+   "in_graph": false
+  },
+  "a9.h2": {
+   "in_graph": false
+  },
+  "a9.h3": {
+   "in_graph": false
+  },
+  "a9.h4": {
+   "in_graph": false
+  },
+  "a9.h5": {
+   "in_graph": false
+  },
+  "a9.h6": {
+   "in_graph": false
+  },
+  "a9.h7": {
+   "in_graph": false
+  },
+  "a9.h8": {
+   "in_graph": false
+  },
+  "a9.h9": {
+   "in_graph": true
+  },
+  "a9.h10": {
+   "in_graph": false
+  },
+  "a9.h11": {
+   "in_graph": false
+  },
+  "m9": {
+   "in_graph": true
+  },
+  "a10.h0": {
+   "in_graph": false
+  },
+  "a10.h1": {
+   "in_graph": false
+  },
+  "a10.h2": {
+   "in_graph": false
+  },
+  "a10.h3": {
+   "in_graph": false
+  },
+  "a10.h4": {
+   "in_graph": false
+  },
+  "a10.h5": {
+   "in_graph": false
+  },
+  "a10.h6": {
+   "in_graph": false
+  },
+  "a10.h7": {
+   "in_graph": false
+  },
+  "a10.h8": {
+   "in_graph": false
+  },
+  "a10.h9": {
+   "in_graph": false
+  },
+  "a10.h10": {
+   "in_graph": true
+  },
+  "a10.h11": {
+   "in_graph": false
+  },
+  "m10": {
+   "in_graph": true
+  },
+  "a11.h0": {
+   "in_graph": false
+  },
+  "a11.h1": {
+   "in_graph": false
+  },
+  "a11.h2": {
+   "in_graph": false
+  },
+  "a11.h3": {
+   "in_graph": false
+  },
+  "a11.h4": {
+   "in_graph": false
+  },
+  "a11.h5": {
+   "in_graph": false
+  },
+  "a11.h6": {
+   "in_graph": false
+  },
+  "a11.h7": {
+   "in_graph": false
+  },
+  "a11.h8": {
+   "in_graph": false
+  },
+  "a11.h9": {
+   "in_graph": false
+  },
+  "a11.h10": {
+   "in_graph": false
+  },
+  "a11.h11": {
+   "in_graph": false
+  },
+  "m11": {
+   "in_graph": true
+  },
+  "logits": {
+   "in_graph": true
+  }
+ },
+ "edges": {
+  "m0->m1": {
+   "score": 0.1833450761718815,
+   "in_graph": true
+  },
+  "m0->a8.h11<v>": {
+   "score": 0.16561519862849475,
+   "in_graph": true
+  },
+  "m0->a10.h10<v>": {
+   "score": 0.10355640726998368,
+   "in_graph": true
+  },
+  "m0->a9.h9<v>": {
+   "score": 0.0832131437322043,
+   "in_graph": true
+  },
+  "a8.h11->m8": {
+   "score": 0.08078867257878942,
+   "in_graph": true
+  },
+  "m10->m11": {
+   "score": 0.07242151890114577,
+   "in_graph": true
+  },
+  "a8.h11->m10": {
+   "score": 0.07000654956714919,
+   "in_graph": true
+  },
+  "a8.h11->m9": {
+   "score": 0.0582163525564513,
+   "in_graph": true
+  },
+  "m0->a7.h10<v>": {
+   "score": 0.054905417730137615,
+   "in_graph": true
+  },
+  "a10.h10->m10": {
+   "score": 0.05236652474147109,
+   "in_graph": true
+  },
+  "m1->a8.h11<v>": {
+   "score": 0.04880989682096863,
+   "in_graph": true
+  },
+  "m9->m10": {
+   "score": 0.04798953350577517,
+   "in_graph": true
+  },
+  "m0->m2": {
+   "score": 0.04755227178643639,
+   "in_graph": true
+  },
+  "a9.h9->m10": {
+   "score": 0.045231964279245,
+   "in_graph": true
+  },
+  "m0->m3": {
+   "score": 0.04279946575652457,
+   "in_graph": true
+  },
+  "m1->a10.h10<v>": {
+   "score": 0.034197734048002346,
+   "in_graph": true
+  },
+  "a8.h11->m11": {
+   "score": 0.03385336603058469,
+   "in_graph": true
+  },
+  "m0->m5": {
+   "score": 0.030079272514454115,
+   "in_graph": true
+  },
+  "a9.h9->m9": {
+   "score": 0.028817142251727153,
+   "in_graph": true
+  },
+  "m8->m10": {
+   "score": 0.027993535816438462,
+   "in_graph": true
+  },
+  "m5->a8.h11<v>": {
+   "score": 0.02690059715654651,
+   "in_graph": true
+  },
+  "m8->a10.h10<v>": {
+   "score": 0.02678713324260056,
+   "in_graph": true
+  },
+  "a7.h10->m10": {
+   "score": 0.026723727418904546,
+   "in_graph": true
+  },
+  "m1->a9.h9<v>": {
+   "score": 0.025215690841278227,
+   "in_graph": true
+  },
+  "a10.h10->m11": {
+   "score": 0.024764322100373326,
+   "in_graph": true
+  }
+ }
+}

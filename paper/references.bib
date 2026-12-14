@@ -1,0 +1,131 @@
+% Bibliography for Paper 1.
+%
+% Keys match the \citep/\citet calls in paper.tex. Every entry here is a work
+% the paper actually leans on: the circuit and faithfulness definitions we
+% inherit, the two attribution methods we compare, the robustness study whose
+% axes we extend, the benchmark we do not yet report on, and the library the
+% harness is built over.
+
+@inproceedings{wang2022,
+  author    = {Kevin Wang and Alexandre Variengien and Arthur Conmy and
+               Buck Shlegeris and Jacob Steinhardt},
+  title     = {Interpretability in the Wild: a Circuit for Indirect Object
+               Identification in {GPT-2} Small},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  note      = {arXiv:2211.00593}
+}
+
+@inproceedings{conmy2023,
+  author    = {Arthur Conmy and Augustine N. Mavor-Parker and Aengus Lynch and
+               Stefan Heimersheim and Adri{\`a} Garriga-Alonso},
+  title     = {Towards Automated Circuit Discovery for Mechanistic
+               Interpretability},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  note      = {arXiv:2304.14997}
+}
+
+@inproceedings{syed2023,
+  author    = {Aaquib Syed and Can Rager and Arthur Conmy},
+  title     = {Attribution Patching Outperforms Automated Circuit Discovery},
+  booktitle = {NeurIPS Workshop on Attributing Model Behavior at Scale},
+  year      = {2023},
+  note      = {arXiv:2310.10348}
+}
+
+@inproceedings{hanna2023,
+  author    = {Michael Hanna and Ollie Liu and Alexandre Variengien},
+  title     = {How Does {GPT-2} Compute Greater-than? Interpreting Mathematical
+               Abilities in a Pre-trained Language Model},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  note      = {arXiv:2305.00586}
+}
+
+@inproceedings{hanna2024,
+  author    = {Michael Hanna and Sandro Pezzelle and Yonatan Belinkov},
+  title     = {Have Faith in Faithfulness: Going Beyond Circuit Overlap When
+               Finding Model Mechanisms},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2024},
+  note      = {arXiv:2403.17806; introduces EAP-IG}
+}
+
+@inproceedings{miller2024,
+  author    = {Joseph Miller and Bilal Chughtai and William Saunders},
+  title     = {Transformer Circuit Faithfulness Metrics Are Not Robust},
+  booktitle = {Conference on Language Modeling (COLM)},
+  year      = {2024},
+  note      = {arXiv:2407.08734}
+}
+
+@misc{mueller2025,
+  author = {Aaron Mueller and Atticus Geiger and Sarah Wiegreffe and others},
+  title  = {{MIB}: A Mechanistic Interpretability Benchmark},
+  year   = {2025},
+  note   = {arXiv:2504.13151}
+}
+
+@inproceedings{garciacarrasco2024,
+  author    = {Jorge Garc{\'i}a-Carrasco and Alejandro Mat{\'e} and Juan Carlos Trujillo},
+  title     = {How Does {GPT-2} Predict Acronyms? Extracting and Understanding a
+               Circuit via Mechanistic Interpretability},
+  booktitle = {Proceedings of the 27th International Conference on Artificial
+               Intelligence and Statistics (AISTATS)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {238},
+  pages     = {3322--3330},
+  year      = {2024},
+  note      = {arXiv:2405.04156}
+}
+
+@misc{nanda2022,
+  author = {Neel Nanda and Joseph Bloom},
+  title  = {{TransformerLens}},
+  year   = {2022},
+  note   = {\url{https://github.com/TransformerLensOrg/TransformerLens}}
+}
+
+% Concurrent and adjacent work, added after a novelty check in July 2026.
+% Each of these was read (abstract + relevant section) before being cited;
+% none of them runs the controlled scope comparison this paper reports, and
+% saying so precisely is what the related-work section is for.
+
+@misc{bayatmakou2026,
+  author = {Alireza Bayat Makou and Jingcheng Niu and Subhabrata Dutta and
+            Iryna Gurevych},
+  title  = {Many Circuits, One Mechanism: Input Variation and Evaluation
+            Granularity in Circuit Discovery},
+  year   = {2026},
+  note   = {arXiv:2606.06267}
+}
+
+@misc{quirke2026,
+  author = {Philip Quirke},
+  title  = {Necessary, Decodable and Reversible, Yet Not Transferable: A Stress
+            Test for Attention-Head Role Claims},
+  year   = {2026},
+  note   = {arXiv:2606.08292}
+}
+
+@misc{khan2026,
+  author = {Ayan Antik Khan and Harsh Kohli and Yuekun Yao and Huan Sun and
+            Ziyu Yao},
+  title  = {Can Language Model Agents be Helpful Circuit Explainers in
+            Mechanistic Interpretability?},
+  year   = {2026},
+  note   = {arXiv:2606.24026}
+}
+
+@inproceedings{aflalo2022,
+  author    = {Estelle Aflalo and Meng Du and Shao-Yen Tseng and Yongfei Liu
+               and Chenfei Wu and Nan Duan and Vasudev Lal},
+  title     = {{VL-InterpreT}: An Interactive Visualization Tool for
+               Interpreting Vision-Language Transformers},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition
+               (CVPR), Demonstration Track},
+  year      = {2022},
+  publisher = {IEEE},
+  note      = {Best Demo Award; arXiv:2203.17247}
+}

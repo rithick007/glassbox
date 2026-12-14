@@ -1,0 +1,268 @@
+{
+  "rows": [
+    {
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_only",
+      "sufficiency": 0.08996977028841223,
+      "necessity": 0.05059266466705371,
+      "sufficiency_ci": [
+        0.06747431629375703,
+        0.11235260414165806
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_mlp0_only",
+      "sufficiency": -0.0004226706953118443,
+      "necessity": 0.03198620669433182,
+      "sufficiency_ci": [
+        -0.001667733153263617,
+        0.0010821585216883518
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_no_mlp0",
+      "sufficiency": -0.0647242128233509,
+      "necessity": 0.03198620669433182,
+      "sufficiency_ci": [
+        -0.08612932591404356,
+        -0.04253761633817323
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.004068502947293748,
+      "necessity": 0.03198620669433182,
+      "sufficiency_ci": [
+        0.0017870968019851844,
+        0.0065005951750054134
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "literature",
+      "variant": "heads_only",
+      "sufficiency": 0.827672615318167,
+      "necessity": 1.017381070548722,
+      "sufficiency_ci": [
+        0.7927425146205582,
+        0.8644916317079548
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "literature",
+      "variant": "heads_mlp0_only",
+      "sufficiency": 0.003160946907885371,
+      "necessity": 1.017381070548722,
+      "sufficiency_ci": [
+        -0.012976350401749754,
+        0.01843878864567543
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "literature",
+      "variant": "heads_no_mlp0",
+      "sufficiency": 0.4390193015081489,
+      "necessity": 1.017381070548722,
+      "sufficiency_ci": [
+        0.39114096472620813,
+        0.485819568204293
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "literature",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.09494811924580895,
+      "necessity": 1.017381070548722,
+      "sufficiency_ci": [
+        0.06905667914825278,
+        0.12067166612119216
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "name_movers",
+      "variant": "heads_only",
+      "sufficiency": 1.0705135210887087,
+      "necessity": 0.41203139600253325,
+      "sufficiency_ci": [
+        0.9997262230770716,
+        1.1415506982740948
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "name_movers",
+      "variant": "heads_mlp0_only",
+      "sufficiency": 0.011842376769026337,
+      "necessity": 0.41203139600253325,
+      "sufficiency_ci": [
+        0.007323528027320904,
+        0.016706846081940185
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "name_movers",
+      "variant": "heads_no_mlp0",
+      "sufficiency": 0.5651968574141208,
+      "necessity": 0.41203139600253325,
+      "sufficiency_ci": [
+        0.5247794354088957,
+        0.607874878854038
+      ]
+    },
+    {
+      "task": "ioi",
+      "circuit": "name_movers",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.011767773220851232,
+      "necessity": 0.41203139600253325,
+      "sufficiency_ci": [
+        0.005667839351745172,
+        0.018112092651437546
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_only",
+      "sufficiency": 0.5550796421092847,
+      "necessity": 1.2392766529943111,
+      "sufficiency_ci": [
+        0.5238516537764987,
+        0.5896416934333989
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_mlp0_only",
+      "sufficiency": 0.5550796421092847,
+      "necessity": 0.9792564456486218,
+      "sufficiency_ci": [
+        0.5238516537764987,
+        0.5896416934333989
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_no_mlp0",
+      "sufficiency": 0.135169686769658,
+      "necessity": 0.9792564456486218,
+      "sufficiency_ci": [
+        0.11514277005032632,
+        0.15446887950229168
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.135169686769658,
+      "necessity": 0.9792564456486218,
+      "sufficiency_ci": [
+        0.11514277005032632,
+        0.15446887950229168
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "literature",
+      "variant": "heads_only",
+      "sufficiency": 0.7961830664341568,
+      "necessity": 1.00816729582433,
+      "sufficiency_ci": [
+        0.7663888142538591,
+        0.8265731085857663
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "literature",
+      "variant": "heads_mlp0_only",
+      "sufficiency": 0.008899186397444398,
+      "necessity": 0.9884363111648744,
+      "sufficiency_ci": [
+        0.005492600751829841,
+        0.011783742604808698
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "literature",
+      "variant": "heads_no_mlp0",
+      "sufficiency": 0.4731494041879135,
+      "necessity": 0.9884363111648744,
+      "sufficiency_ci": [
+        0.4501914456493462,
+        0.49708433109664363
+      ]
+    },
+    {
+      "task": "greater_than",
+      "circuit": "literature",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.004438341812597595,
+      "necessity": 0.9884363111648744,
+      "sufficiency_ci": [
+        0.0021611013475875723,
+        0.006736820515341987
+      ]
+    },
+    {
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_only",
+      "sufficiency": 0.8306733170944015,
+      "necessity": 0.5830490726307588,
+      "sufficiency_ci": [
+        0.8055624159615329,
+        0.8568274226002239
+      ]
+    },
+    {
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_mlp0_only",
+      "sufficiency": 0.8306733170944015,
+      "necessity": 1.0084071980008311,
+      "sufficiency_ci": [
+        0.8055624159615329,
+        0.8568274226002239
+      ]
+    },
+    {
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_no_mlp0",
+      "sufficiency": 0.3866457838264031,
+      "necessity": 1.0084071980008311,
+      "sufficiency_ci": [
+        0.3606422188699008,
+        0.41386749327958194
+      ]
+    },
+    {
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "variant": "heads_and_mlps",
+      "sufficiency": 0.3866457838264031,
+      "necessity": 1.0084071980008311,
+      "sufficiency_ci": [
+        0.3606422188699008,
+        0.41386749327958194
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "model": "gpt2-small",
+  "task": "ioi",
+  "metric": "logit_diff",
+  "ablation": "patch",
+  "n_pairs": 64,
+  "circuit": [
+    "L9H9",
+    "L9H6",
+    "L10H0"
+  ],
+  "heads_only_sufficiency": 1.0705127822133127,
+  "direct_logit_attribution": {
+    "heads_direct_mean": 3.5302354767918587,
+    "mlps_direct_mean": 0.4909346371132415,
+    "mlp_share_of_direct": 0.1220875076673833,
+    "top_mlps_direct": [
+      [
+        "L9MLP",
+        0.21144053805619478
+      ],
+      [
+        "L10MLP",
+        0.1929615242406726
+      ],
+      [
+        "L11MLP",
+        0.1343138674274087
+      ],
+      [
+        "L5MLP",
+        -0.08823455101810396
+      ],
+      [
+        "L7MLP",
+        0.0638038432225585
+      ]
+    ]
+  },
+  "per_mlp_necessity": [
+    {
+      "mlp": "L0MLP",
+      "layer": 0,
+      "necessity": 0.8633681055594064,
+      "necessity_ci": [
+        0.8294869988300747,
+        0.9005037959746318
+      ]
+    },
+    {
+      "mlp": "L1MLP",
+      "layer": 1,
+      "necessity": 0.03624958495020807,
+      "necessity_ci": [
+        0.015321596925161697,
+        0.057055732239241284
+      ]
+    },
+    {
+      "mlp": "L10MLP",
+      "layer": 10,
+      "necessity": 0.03282501188342433,
+      "necessity_ci": [
+        0.01933312429485996,
+        0.046673856540296786
+      ]
+    },
+    {
+      "mlp": "L5MLP",
+      "layer": 5,
+      "necessity": 0.030632615823070312,
+      "necessity_ci": [
+        0.01133883264508663,
+        0.05094246736719903
+      ]
+    },
+    {
+      "mlp": "L11MLP",
+      "layer": 11,
+      "necessity": 0.020765885722207004,
+      "necessity_ci": [
+        0.012048543824010017,
+        0.029956953564670534
+      ]
+    },
+    {
+      "mlp": "L4MLP",
+      "layer": 4,
+      "necessity": 0.011522074526161908,
+      "necessity_ci": [
+        -0.020096414968485184,
+        0.043959069583873175
+      ]
+    },
+    {
+      "mlp": "L9MLP",
+      "layer": 9,
+      "necessity": 0.006769088500057863,
+      "necessity_ci": [
+        -0.01270313947379899,
+        0.025722832988382224
+      ]
+    },
+    {
+      "mlp": "L2MLP",
+      "layer": 2,
+      "necessity": 0.0063169425385279825,
+      "necessity_ci": [
+        -0.007490196508689625,
+        0.021036389189734973
+      ]
+    },
+    {
+      "mlp": "L3MLP",
+      "layer": 3,
+      "necessity": 0.005868947616893231,
+      "necessity_ci": [
+        -0.010335318821390773,
+        0.021296993661683493
+      ]
+    },
+    {
+      "mlp": "L8MLP",
+      "layer": 8,
+      "necessity": -0.015638318407029745,
+      "necessity_ci": [
+        -0.03656334948251101,
+        0.006214127827065157
+      ]
+    },
+    {
+      "mlp": "L7MLP",
+      "layer": 7,
+      "necessity": -0.022032216345967505,
+      "necessity_ci": [
+        -0.042754387112972934,
+        -0.0020632428572165623
+      ]
+    },
+    {
+      "mlp": "L6MLP",
+      "layer": 6,
+      "necessity": -0.04245735864814339,
+      "necessity_ci": [
+        -0.06228746655148507,
+        -0.02327669063139816
+      ]
+    }
+  ],
+  "cumulative_restoration": [
+    {
+      "n_mlps_added": 0,
+      "added": [],
+      "sufficiency": 0.011767416854699366,
+      "sufficiency_ci": [
+        0.005667508826681205,
+        0.018111396320468195
+      ]
+    },
+    {
+      "n_mlps_added": 1,
+      "added": [
+        "L0MLP"
+      ],
+      "sufficiency": 0.5651960769200616,
+      "sufficiency_ci": [
+        0.5247786839201214,
+        0.6078742247469019
+      ]
+    },
+    {
+      "n_mlps_added": 2,
+      "added": [
+        "L0MLP",
+        "L1MLP"
+      ],
+      "sufficiency": 0.6538222741932875,
+      "sufficiency_ci": [
+        0.6099011770580457,
+        0.7009330455891069
+      ]
+    },
+    {
+      "n_mlps_added": 3,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP"
+      ],
+      "sufficiency": 0.6825706304390226,
+      "sufficiency_ci": [
+        0.6357939995267112,
+        0.7320456677587908
+      ]
+    },
+    {
+      "n_mlps_added": 4,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP"
+      ],
+      "sufficiency": 0.7335055958864461,
+      "sufficiency_ci": [
+        0.6836002265857597,
+        0.7851328687455211
+      ]
+    },
+    {
+      "n_mlps_added": 5,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP"
+      ],
+      "sufficiency": 0.7419724692678262,
+      "sufficiency_ci": [
+        0.6906245221405442,
+        0.7952810121786442
+      ]
+    },
+    {
+      "n_mlps_added": 6,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP"
+      ],
+      "sufficiency": 0.7907390685859894,
+      "sufficiency_ci": [
+        0.7366494675728825,
+        0.847209751766941
+      ]
+    },
+    {
+      "n_mlps_added": 7,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP"
+      ],
+      "sufficiency": 0.8184904715263164,
+      "sufficiency_ci": [
+        0.7637118733808321,
+        0.8761057478225718
+      ]
+    },
+    {
+      "n_mlps_added": 8,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP",
+        "L2MLP"
+      ],
+      "sufficiency": 0.9150288982261661,
+      "sufficiency_ci": [
+        0.8504789947993979,
+        0.9812492194491932
+      ]
+    },
+    {
+      "n_mlps_added": 9,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP",
+        "L2MLP",
+        "L3MLP"
+      ],
+      "sufficiency": 0.9706968434441191,
+      "sufficiency_ci": [
+        0.9008529009817009,
+        1.0424515990849714
+      ]
+    },
+    {
+      "n_mlps_added": 10,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP",
+        "L2MLP",
+        "L3MLP",
+        "L8MLP"
+      ],
+      "sufficiency": 1.0093385772210381,
+      "sufficiency_ci": [
+        0.9422757408501451,
+        1.0784464456442173
+      ]
+    },
+    {
+      "n_mlps_added": 11,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP",
+        "L2MLP",
+        "L3MLP",
+        "L8MLP",
+        "L7MLP"
+      ],
+      "sufficiency": 1.0428787066594671,
+      "sufficiency_ci": [
+        0.9746216416657834,
+        1.1137269901240028
+      ]
+    },
+    {
+      "n_mlps_added": 12,
+      "added": [
+        "L0MLP",
+        "L1MLP",
+        "L10MLP",
+        "L5MLP",
+        "L11MLP",
+        "L4MLP",
+        "L9MLP",
+        "L2MLP",
+        "L3MLP",
+        "L8MLP",
+        "L7MLP",
+        "L6MLP"
+      ],
+      "sufficiency": 1.0705127822133127,
+      "sufficiency_ci": [
+        0.9997248615038826,
+        1.1415505794888816
+      ]
+    }
+  ],
+  "mlps_to_recover_90pct": 9
+}

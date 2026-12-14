@@ -1,0 +1,31 @@
+% No \cite in here: IEEE house style keeps the abstract self-contained, and
+% the IEEE build has a separate abstract. Miller et al. are named in prose
+% and cited properly in the introduction. Kept near 200 words: an abstract
+% that lists every result is a contents page, not an argument.
+Circuit faithfulness is measured by ablating everything outside a proposed
+circuit and asking how much of the behaviour survives. Prior work documents
+that published analyses disagree about whether the MLP sublayers belong in that
+ablated complement, but does not isolate the choice experimentally. This paper
+does. Holding the circuit, prompts, metric, corruption and ablation method
+fixed, and toggling only whether MLPs are ablatable --- the ablation
+\emph{scope} --- changes the verdict in every configuration tested. The
+canonical name-mover circuit for indirect object identification in GPT-2 small
+scores $1.071$ sufficiency when only other attention heads are ablatable and
+$0.012$ when the MLPs are ablatable too, on identical prompts. All $24$
+task~$\times$~circuit~$\times$~prompt-set combinations across three tasks with
+unrelated mechanisms move by more than $0.2$ (median $0.584$). The effect
+reverses when the MLPs join the circuit, survives holding MLP0 fixed, and
+persists at the edge level. On Pythia-160M the direction replicates in all
+twelve matched configurations while the magnitude is roughly three times
+smaller, which the architecture predicts: GPT-2 runs attention and MLP in
+series, Pythia in parallel. Direct logit attribution shows why the effect is
+easy to miss: the MLPs write only $12.2\%$ of the answer's logit directly, so they
+enable the attention heads rather than producing the output, and their
+contribution is diffuse enough that nine of twelve are needed to recover $90\%$
+of the score. The effect is likewise nearly invisible to the standard
+robustness analysis, which ranks scope below the ablation method as a main
+effect because it lives in an interaction concentrated in the protocol the
+field actually uses. Two further results follow from the same apparatus: plain
+attribution patching ranks MLPs at chance while its aggregate correlation looks
+healthy, and $37.7\%$ of measured sufficiency values fall outside $[0,1]$, the
+interval within which the score reads as a fraction of behaviour explained.

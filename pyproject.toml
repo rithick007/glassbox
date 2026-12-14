@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glassbox"
+version = "0.3.0"
+description = "Glass Box — an interactive mechanistic interpretability framework for transformer language models"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.1,<3",
+    "transformer-lens>=3.0,<4",
+    "sae-lens>=6.0,<7",
+    "transformers>=4.40",
+    "numpy>=1.24,<2",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+# The agentic layer is optional: the engine, the API and every experiment
+# except exp_agent_discovery.py run without it (and without an API key).
+agent = [
+    "langgraph>=1.0",
+    "langchain-core>=1.0",
+    "langchain-anthropic>=1.0",
+]
+# Free-tier providers for the agent. Any one of these is enough to run Part C;
+# they are separate extras so nobody installs four SDKs to use one key.
+agent-google = ["langchain-google-genai>=2.0"]
+agent-groq = ["langchain-groq>=0.2"]
+agent-openrouter = ["langchain-openai>=0.2"]
+api = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "pydantic>=2.6"]
+dev = ["pytest>=8.0", "fastapi>=0.110", "httpx>=0.28,<1"]
+
+[tool.setuptools.packages.find]
+include = ["glassbox*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

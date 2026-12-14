@@ -1,0 +1,551 @@
+\section{Introduction}
+\label{sec:intro}
+
+Circuit discovery produces claims of the form \emph{these components implement
+this behaviour}. Faithfulness --- sufficiency and necessity --- is how such
+claims are checked. Sufficiency ablates everything outside the proposed circuit
+and asks whether the behaviour survives; necessity ablates the circuit itself
+and asks whether the behaviour breaks.
+
+Both depend on a phrase that is almost never made precise: \emph{everything
+else}. In practice, circuit evaluation often ablates other attention heads and
+leaves the MLP sublayers running. That is a defensible choice --- head-level
+analysis is where the interpretable structure was found --- but it is a choice,
+and different papers make it differently.
+
+That much is already known. \citet{miller2024} enumerate six methodological
+choices an ablation study must fix, and their Table~2 shows seven published
+analyses disagreeing on the granularity axis, some working over attention heads
+alone and others over heads and MLPs. This study isolates the axis by holding the circuit, prompts, metric,
+corruption and ablation value fixed while changing whether MLPs are in the
+ablated complement. Their own
+experiments vary several dimensions together, and their headline results
+concern the ablation value and the node--edge distinction.
+
+This paper runs that controlled comparison, and the answer is not small. On the
+behaviour with the most scrutinised circuit in the literature, the same three
+heads on the same prompts score $1.071$ or $0.012$ depending only on whether
+the MLPs are allowed to be ablated. One number says the circuit fully explains
+the behaviour; the other says it explains almost none of it. The disagreement
+Miller et al.\ document is therefore not a matter of taste between conventions:
+two papers on opposite sides of it are not reporting comparable numbers.
+
+\paragraph{Contributions}
+\begin{enumerate}
+\item A controlled measurement of ablation scope. It changes the
+      verdict in every configuration tested, across three tasks with unrelated
+      mechanisms (\S\ref{sec:scope}); the effect reverses when the MLPs join
+      the circuit, survives holding MLP0 fixed (\S\ref{sec:mlp0}), persists at
+      the edge level (\S\ref{sec:edges}), and holds in direction on a second
+      architecture (\S\ref{sec:crossmodel}).
+\item A mechanistic account of \emph{why}: the MLPs write little of the answer
+      directly but enable the heads that do, and the contribution is diffuse
+      enough that no small set of MLPs repairs a head-only circuit
+      (\S\ref{sec:mechanism}).
+\item An explanation for why it went unmeasured: as a main effect scope ranks
+      below the ablation method, the corruption and the task, because the
+      effect lives in an interaction and is concentrated in the standard
+      protocol (\S\ref{sec:variance}).
+\item A metric result that undercuts how these scores are read: $37.7\%$ of
+      sufficiency values fall outside $[0,1]$ (\S\ref{sec:outofrange}).
+\item Plain attribution patching ranks MLPs at chance while its aggregate
+      correlation looks healthy (\S\ref{sec:attribution}); repairing the
+      ranking with integrated gradients lets faithfulness-guided search beat
+      top-$k$ under multiplicity correction (\S\ref{sec:search}).
+\item Two reusable screens and one reproducibility hazard, each of which caught
+      a real error in this work: task viability, positional-shortcut detection
+      (\S\ref{sec:screening}), and non-reproducible gradients on the Apple
+      Metal backend (\S\ref{sec:determinism}).
+\end{enumerate}
+
+\section{Background}
+\label{sec:background}
+
+\paragraph{Circuits and faithfulness}
+A circuit $C$ is a subset of model components hypothesised to implement a
+behaviour. Following \citet{wang2022} and \citet{conmy2023}, $C$ is scored by
+intervention. Let $m(\cdot)$ be a behavioural metric --- here the logit
+difference between the correct and the distractor answer --- and let
+$\mathrm{abl}(S)$ denote a forward pass with the components in $S$ replaced:
+\begin{align}
+\mathrm{suff}(C) &= \frac{m(\mathrm{abl}(\bar{C})) - m(\mathrm{abl}(\mathcal{A}))}
+                        {m(\varnothing) - m(\mathrm{abl}(\mathcal{A}))},\\
+\mathrm{nec}(C)  &= \frac{m(\varnothing) - m(\mathrm{abl}(C))}
+                        {m(\varnothing) - m(\mathrm{abl}(\mathcal{A}))},
+\end{align}
+where $\bar{C}$ is the complement of $C$ and $\mathcal{A}$ is the set of
+\emph{ablatable} components. Both are normalised so $0$ means ``no better than
+ablating everything'' and $1$ means ``as good as the unmodified model'', which
+is what licenses reading sufficiency as a fraction of behaviour explained.
+
+$\mathcal{A}$ is the subject of this paper. It appears in the numerator
+(through $\bar{C} = \mathcal{A} \setminus C$) and the denominator (through
+$\mathrm{abl}(\mathcal{A})$), and it is not reported. Under
+$\mathcal{A} = \text{heads}$ the MLPs run untouched in every condition,
+including the reference point, so whatever they contribute is silently credited
+to the circuit. Under $\mathcal{A} = \text{heads} \cup \text{MLPs}$ it is not.
+
+\paragraph{Attribution patching}
+Exact patching costs one forward pass per component. Attribution patching
+\citep{syed2023} approximates the whole sweep with a first-order term from a
+single backward pass; EAP-IG \citep{hanna2024} improves it by integrating that
+gradient along a path from the corrupted to the clean input embedding. Both are
+used here, and \S\ref{sec:attribution} reports where they diverge from exact
+patching in a way that matters.
+
+\paragraph{Relation to prior robustness work}
+\citet{miller2024} give the closest prior treatment. Their sixth choice ---
+circuit or complement --- concerns \emph{direction}, i.e.\ sufficiency versus
+necessity, whereas ablation scope concerns the \emph{universe} $\mathcal{A}$
+from which the complement is drawn; the two are independent. Note also that the
+IOI circuit as published by \citet{wang2022} \emph{does} contain MLPs, so the
+head-only convention lies in the evaluation practice that grew around it rather
+than in the original circuit.
+
+\paragraph{Concurrent work}
+Three recent studies question circuit claims from adjacent directions; none
+subsumes this result. \citet{bayatmakou2026} show that structurally different
+circuits can implement identical computations, and that source-level evaluation
+inflates faithfulness relative to edge-level --- a claim about the granularity
+at which the score is computed, whereas this paper concerns the set of
+components the score may ablate, and \S\ref{sec:edges} shows the two compose
+rather than cancel. \citet{quirke2026} find that heads passing necessity,
+linear-encoding and post-ablation-recovery checks routinely fail to transfer
+between prompts; that analysis is head-only, precisely the convention argued
+here to be doing unacknowledged work. \citet{khan2026} benchmark language-model
+agents as explainers of \emph{already-discovered} circuits and find reliable
+validation to be the binding constraint.
+
+\paragraph{The benchmark already takes a side}
+MIB \citep{mueller2025} is the community's attempt at comparable circuit
+numbers, and its node vocabulary settles the question this paper asks without
+drawing attention to it: nodes are named \texttt{a\{layer\}.h\{head\}} for
+attention heads and \texttt{m\{layer\}} for MLPs, so MLPs are first-class nodes
+and MIB's evaluation ablates them. The benchmark therefore uses the wider scope
+recommended here, while a substantial part of the literature it exists to
+compare uses the narrower one. That is the paper's argument stated against a
+third-party artifact rather than asserted: a circuit reported at $1.07$ in a
+head-only evaluation and the same circuit scored under MIB are not measuring
+the same quantity, and the difference is larger than the differences the
+benchmark was built to adjudicate.
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Models and tasks}
+Experiments use GPT-2 small and Pythia-160M (both 12 layers $\times$ 12 heads)
+via TransformerLens \citep{nanda2022}, in evaluation mode, on an 8\,GB
+Apple-Silicon laptop. Three tasks with deliberately unrelated mechanisms
+ensure a shared instability implicates the methodology rather than one
+behaviour: \emph{IOI} (name copying, an attention-mediated move of a token
+already in context), \emph{greater-than} \citep{hanna2023} (numeric
+comparison, the answer appearing nowhere in the prompt), and \emph{acronym}
+\citep{garciacarrasco2024} (sub-token feature extraction). Prompt generation is
+seeded, tokenizer-validated for single-token answers, and position-balanced.
+
+\paragraph{Scoring and the grid}
+Sufficiency and necessity are computed over prompt \emph{distributions}
+($n{=}64$) with bootstrap CIs; circuits scored on the same prompts are compared
+with a paired bootstrap, corrected with Holm--Bonferroni. Mean ablation averages
+over the batch only, preserving position structure. The GPT-2 grid is $576$
+cells: $3$ tasks $\times$ up to $3$ circuits $\times$ $2$ template sets
+$\times$ $2$ corruptions $\times$ $2$ scopes $\times$ $3$ metrics $\times$ $4$
+ablation methods. Circuits are the published one for the task
+(\emph{literature}), the narrow mechanism-specific one where it exists
+(\emph{name\_movers}), and a discovered one (\emph{eap\_ig\_top8}), so the
+effect cannot be attributed to human circuit-drawing.
+
+\paragraph{Task viability and shortcut screening}
+\label{sec:screening}
+A faithfulness score on a behaviour the model does not exhibit is meaningless:
+the denominator in both definitions is a clean--corrupt gap, and if that gap is
+noise the normalised score is noise over noise. High accuracy is not enough
+either, since a model can reach it with a positional heuristic. Every task here
+is therefore screened first, on accuracy, top-1 rate, clean--corrupt separation
+and the accuracy gap between prompts whose answer appears first versus second;
+all three pass with accuracy $\geq 0.98$, separation $\geq 1.75$ and a position
+gap of $0.00$. The screen is worth running because it fired twice: an
+attribute-binding task intended as a fourth behaviour was at chance for GPT-2
+small (accuracy $0.50$, separation $+0.20$) and was discarded rather than
+reported, and a reverse-lookup task scored $0.98$ with the answer in first
+position against $0.02$ in second --- a model reading position, not solving a
+task. It also fired on the IOI generator used here, whose templates initially
+all placed the answer first; it now balances both orderings. Full per-task
+figures are in the released JSON.
+
+\section{Ablation scope changes the verdict}
+\label{sec:scope}
+
+Table~\ref{tab:scope} holds constant everything a robustness study would vary
+--- corrupt patching, logit difference, canonical templates, the corruption the
+circuit was published under --- and varies only whether the MLPs are ablatable.
+
+The canonical IOI name-mover circuit (L9H9, L9H6, L10H0) scores $1.071$
+sufficiency under heads-only scope and $0.012$ under heads-and-MLPs scope. The
+first is the number the literature reports; read as a fraction of behaviour
+explained it says the three heads account for the entire effect and then some.
+The second says they account for about one percent of it. Neither is wrong.
+They answer different questions, and the question is not stated.
+
+The effect is not specific to that circuit, task or prompt set. All $24$
+task~$\times$~circuit~$\times$~template-set~$\times$~corruption combinations
+measured under the standard protocol change by more than $0.2$ when the scope
+changes. The median absolute swing is $0.584$, the smallest $0.205$ and the
+largest $1.292$. Discovered circuits show it as well as published ones.
+
+The direction is not uniform, and the exception is reported here rather than
+left for a reader to find in Figure~\ref{fig:scope}. In $20$ of the $24$
+combinations the heads-only scope scores higher, which is the direction that
+matters for the argument: the narrower scope flatters the circuit. In the
+remaining four --- all IOI under the \texttt{abc} corruption --- it scores
+lower, but in each of those the heads-only value is negative ($-1.296$ to
+$-0.503$), meaning the circuit alone already performs worse than ablating
+everything. Widening the scope moves those cells toward zero rather than
+inflating them. No configuration exists in which the wider scope makes a
+circuit look better from a starting point that was interpretable to begin with.
+
+\paragraph{The reversal}
+The obvious alternative explanation is an implementation error: perhaps
+widening the ablatable set breaks the forward pass for reasons unrelated to the
+MLPs' contribution. It does not. Adding the MLPs to the \emph{circuit} restores
+sufficiency to its heads-only value, so the missing sufficiency is recovered
+exactly by the components that were newly ablated --- identifying it as their
+contribution rather than as damage.
+
+\input{\tabledir/scope}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\figwidth]{../outputs/faithfulness_grid/scope_effect.png}
+\caption{Measured sufficiency for the same circuits on the same prompts,
+varying only which components are ablatable. One line per
+task~$\times$~circuit~$\times$~template-set~$\times$~corruption combination
+under the standard protocol; nothing is averaged, because sufficiency changes
+sign between corruptions and a mean across prompt sets reports a null. The
+shaded band is $[0,1]$, the interval within which the score reads as a fraction
+of behaviour explained (\S\ref{sec:outofrange}). The four rising lines are IOI
+under the \texttt{abc} corruption, where the heads-only score is already
+negative.}
+\label{fig:scope}
+\end{figure}
+
+\subsection{It is not just MLP0}
+\label{sec:mlp0}
+
+The strongest objection is that MLP0 in GPT-2 acts as an extended token
+embedding \citep{wang2022}: ablating it corrupts the input rather than removing
+a computation, which would reduce the finding to ``do not destroy the
+embedding''. The objection has teeth. Several published analyses exclude MLP0
+from ablation for exactly this reason, and the attribution sweep run here ranks
+\texttt{L0MLP} first or second on two of three tasks.
+
+The scope is therefore decomposed into four variants --- no MLPs, MLP0 only,
+all-but-MLP0, and all MLPs (Table~\ref{tab:mlp0}) --- and both of the following
+are reported, because both are true and reporting only the first would mislead.
+First, MLP0 alone accounts for the full collapse: IOI name movers fall from
+$1.071$ to $0.012$ when MLP0 is the \emph{only} ablatable MLP, identical to the
+all-MLPs figure, so the objection is not a strawman. Second, the remaining
+eleven MLPs still account for most of it: with MLP0 held fixed the same circuit
+scores $0.565$, a drop of $0.505$ that owes nothing to the embedding, and
+across the six circuit--task pairs the all-but-MLP0 drop ranges from $0.155$ to
+$0.505$.
+
+The all-but-MLP0 variant is the recommended reportable headline: it is immune
+to the embedding objection and still moves the verdict substantially. Two rows
+in Table~\ref{tab:mlp0} have identical first two columns because the circuit
+under test already contains MLP0, making its ablation a no-op; the
+all-but-MLP0 column is the informative one in every row.
+
+\input{\tabledir/mlp0}
+
+\subsection{What the MLPs are actually doing}
+\label{sec:mechanism}
+
+Sections \ref{sec:scope} and \ref{sec:mlp0} establish \emph{that} the MLPs
+matter. What they are doing rules out the two readings that would make the
+result uninteresting (Table~\ref{tab:mechanism}).
+
+If the MLPs wrote the answer, ablating them would be trivially destructive.
+Direct logit attribution says otherwise: projecting each component's write into
+the final residual stream onto the correct-minus-distractor direction, the
+twelve MLPs account for $12.2\%$ of the direct effect against the heads'
+$87.8\%$. They barely write the answer, yet the circuit without them scores
+$0.012$. Their role is to \emph{enable} the heads --- to place information in
+the stream that a name mover later moves. This is exactly why a head-level
+analysis looks complete: the heads really are doing the visible work, on inputs
+the MLPs prepared.
+
+If one MLP carried it, the repair would be to name that MLP. Individually,
+\texttt{L0MLP} is by far the most necessary ($+0.863$) and every other MLP is
+nearly inert (next highest $+0.036$) --- but individual necessity is the wrong
+lens, because the components compose. Adding MLPs back in that order,
+sufficiency climbs $0.012 \rightarrow 0.565$ with one, $0.734$ with four,
+$0.915$ with eight, and reaches the heads-only $1.071$ only with all twelve;
+nine of twelve are needed for $90\%$.
+
+That the curve terminates \emph{exactly} at the heads-only score is the
+reversal argument of \S\ref{sec:scope} measured continuously rather than at a
+point. And practically, ``add the important MLPs'' is not an available repair:
+there is no small set. A head-only circuit is not slightly incomplete, it is
+missing a contribution spread across most of the network's depth.
+
+\input{\tabledir/mechanism}
+
+\subsection{A second architecture}
+\label{sec:crossmodel}
+
+The obvious risk in \S\ref{sec:scope}--\ref{sec:mechanism} is that all of it is
+a fact about GPT-2 rather than about the evaluation. Repeating the grid on
+Pythia-160M separates the two, and the answer is split in a way worth reporting
+carefully (Table~\ref{tab:crossmodel}).
+
+The \emph{direction} replicates without exception: in $12$ of $12$ matched
+configurations the heads-only scope scores higher, compared with $10$ of $12$
+on GPT-2. The \emph{magnitude} does not: the median absolute swing is $0.134$
+against GPT-2's $0.427$ on the same circuit type, roughly three times smaller.
+On its own that would be a weak replication.
+
+It is better read as a prediction confirmed. GPT-2 runs attention and MLP in
+\emph{series}, so each layer's MLP consumes that layer's attention output and
+sits directly in the heads' downstream path; Pythia runs them in
+\emph{parallel}, both reading the same residual input and writing back
+independently. If the mechanism of \S\ref{sec:mechanism} is right --- the MLPs
+matter because they prepare and consume what the heads move, not because they
+write the answer --- then removing them should cost less in an architecture
+where they are not in that path. It does. The scope effect is a property of the
+evaluation \emph{and} of how tightly the two sublayers are coupled, and it is
+largest exactly where the coupling is tightest.
+
+Two caveats. Only the discovered circuit is comparable across models, since no
+published head-level circuit exists for Pythia, and matching circuit type
+matters here: on GPT-2 the largest swings belong to the hand-drawn head-only
+circuits, which have no Pythia counterpart. And the Pythia range is wide
+($0.006$--$2.246$), so the median is doing real work in that summary.
+
+\input{\tabledir/crossmodel}
+
+\section{Why this has been missed}
+\label{sec:variance}
+
+If ablation scope moves the verdict this much, a robustness study should have
+found it. Table~\ref{tab:variance} shows why one would not. Decomposing the
+variance across the full grid with main effects and two-way interactions, scope
+explains $3.5\%$ of the variance in sufficiency as a main effect --- behind the
+ablation method ($12.7\%$), the corruption ($12.6\%$), the task ($11.3\%$) and
+the circuit ($6.4\%$). A study reporting a ranked table of main effects would
+conclude that scope is a minor factor.
+
+That conclusion is an artifact of averaging. Under zero and mean ablation
+sufficiency is near zero under either scope, so the scope difference has
+nothing to move; averaging those cells into the total dilutes an effect
+concentrated where the field actually works. The interaction terms show this
+directly: \texttt{scope}~$\times$~\texttt{circuit} explains $5.4\%$, more than
+scope alone, and the largest swings in the table belong to interactions.
+
+\paragraph{What is not claimed}
+Ablation scope is not claimed to dominate the other experimenter choices; on
+this grid it does not. Nor is the existence of the choice a discovery here ---
+\citet{miller2024} name it. The claim is narrower: scope is a consequential
+choice that individual papers routinely leave unstated, that has not previously
+been isolated, and whose effect is largest under the protocol the field uses,
+which is precisely the regime a variance decomposition over a wide grid will
+under-weight. The methodological point generalises: a robustness study
+reporting only main effects over a grid that includes regimes nobody uses will
+systematically understate effects concentrated in the regime everybody uses.
+
+\input{\tabledir/variance}
+
+\section{Sufficiency is often not a fraction}
+\label{sec:outofrange}
+
+Sufficiency is normalised so $0$ is ``no better than ablating everything'' and
+$1$ is ``the unmodified model''. Values in $[0,1]$ read naturally as a fraction
+of behaviour explained, and that is how they are reported and compared.
+
+Across the $576$ cells of the grid, $37.7\%$ of sufficiency values lie outside
+that interval: $29.0\%$ below $0$ and $8.7\%$ above $1$. Restricting to the
+standard protocol does not rescue it ($33.3\%$ outside). Values above $1$ are
+common under mean ablation ($17.4\%$); values below $0$ dominate under zero
+ablation ($54.9\%$), where ablating a circuit's complement frequently leaves
+the model \emph{worse} than ablating everything.
+
+Neither tail is a bug --- the score does what it was defined to do. The problem
+is interpretive: a number outside $[0,1]$ cannot be read as a fraction of
+behaviour explained, and a reader comparing $0.83$ from one paper with $0.91$
+from another is entitled to know how often that comparison is meaningless.
+
+\section{Attribution patching and the MLP ranking}
+\label{sec:attribution}
+
+This was not a planned experiment. It fell out of the search runs printing the
+exact and attributed rankings side by side, and it matters because the
+components attribution handles worst are the components this paper is about.
+
+Table~\ref{tab:attribution} reports rank agreement with exact patching
+separately for the $144$ heads and the $12$ MLPs. On IOI, plain EAP achieves
+$r{=}0.19$ over heads and $r{=}-0.04$ over MLPs --- chance on the MLPs ---
+while its aggregate correlation stays positive at $r{=}0.16$. The aggregate is
+computed over $156$ components of which $144$ are heads, so a healthy-looking
+aggregate conceals a ranking that is worthless on the twelve components
+carrying the behaviour. That is likely part of why this has gone unreported:
+the usual diagnostic does not separate the two populations.
+
+EAP-IG repairs it, with MLP correlation rising to $0.72$/$0.97$/$0.90$ across
+the three tasks and aggregate correlation improving on all of them. This is why
+the search in \S\ref{sec:search} is seeded with EAP-IG, and it argues for
+EAP-IG independently of this paper's headline claim. An earlier reading of this
+result --- that attribution patching \emph{as a family} under-ranks MLPs ---
+was wrong and is corrected here; the claim that survives is specific to plain
+first-order EAP.
+
+\input{\tabledir/attribution}
+
+\section{Selecting circuits under an explicit scope}
+\label{sec:search}
+
+If scope is a stated parameter rather than an unstated convention, circuits can
+be searched for under the scope one intends to report. The simplest version is
+tested here: greedy forward selection on \emph{measured} sufficiency, seeded by
+an EAP-IG ranking, with backward pruning, under heads-and-MLPs scope. The
+baselines are top-$k$ on the EAP-IG ranking, top-$k$ on the exact patching
+ranking, and --- as a control separating a weak search from a weak seed --- the
+identical greedy search seeded by exact patching (\texttt{greedy\_exact}).
+Every path is scored on a held-out prompt split the search never saw.
+
+Across $62$ comparisons at $n{=}64$ with Holm--Bonferroni correction
+(Table~\ref{tab:search}): $34$ significant wins for greedy, $4$ significant
+losses, $24$ not significant. On IOI at $k{=}10$ greedy reaches $0.998$ against
+$0.737$ for top-$k$-exact and $0.872$ for the same search on an exact seed. The
+four losses occur at greater-than $k{=}4$ and IOI $k{=}2$, both in the regime
+where every method scores near zero.
+
+\paragraph{The search improves on whatever ranking seeds it}
+The \texttt{greedy\_exact} control is the informative comparison. On IOI,
+greedy on the EAP-IG seed beats greedy on the exact seed at every $k$ from $4$
+to $10$; on greater-than the two are identical at every $k$, which is what one
+expects given that EAP-IG and exact patching agree there ($r{=}0.86$ overall,
+$0.97$ on MLPs). The search does work, and the quality of the seed bounds how
+much work is left for it to do.
+
+\paragraph{Why greedy carries no guarantee here}
+Greedy maximisation is approximation-guaranteed only for submodular objectives
+\citep{nemhauser1978}, and sufficiency is not submodular: components combine
+superadditively, because a circuit that moves information without a component
+able to use it does nothing. This is visible in Table~\ref{tab:search} without
+any extra experiment --- on IOI every method scores $\approx 0.001$ at $k{=}1$
+and $0.384$--$0.473$ at $k{=}3$. No singleton explains anything; a triple
+explains almost half. Greedy is therefore a heuristic here rather than an
+approximation algorithm, and the empirical result is the whole justification. A
+submodularity claim would be easy to assert and false.
+
+\input{\tabledir/search}
+
+\section{The effect at the edge level}
+\label{sec:edges}
+
+Node-level circuits are coarse: they say a head matters without saying what it
+reads. The natural objection is that a proper edge-level analysis, attributing
+to \emph{connections} between components, would localise the behaviour
+differently and dissolve the scope problem.
+
+It does not. Table~\ref{tab:edges} reports edge-level attribution over
+$11{,}298$ edges per task, scored into the query, key, value and MLP input
+slots of each downstream component. MLPs are incident to $96\%$, $92\%$ and
+$100\%$ of the $25$ highest-scoring edges on IOI, greater-than and acronym
+respectively --- essentially every important connection has an MLP at one end.
+Scoring the circuit induced by the top edges under both scopes reproduces the
+effect of \S\ref{sec:scope} (swings of $0.230$, $0.034$, $0.161$). The Jaccard
+overlap between edge-induced nodes and the node-level top-$k$ is $0.62$--$0.86$,
+so the two analyses are related but not identical, which is the reason to run
+both. The scope argument applies to edges \emph{a fortiori}: an edge-level
+circuit that leaves the MLPs out of its ablatable set omits the components at
+one end of almost every edge it found.
+
+\input{\tabledir/edges}
+
+\section{A reproducibility hazard: non-deterministic gradients}
+\label{sec:determinism}
+
+This is reported because it changed one of this paper's own conclusions. The
+first run of the experiment in \S\ref{sec:search} was executed on the Apple
+Metal (MPS) backend and produced $19$ significant wins against $16$ losses --- a
+result initially written up as a refutation of the hypothesis. Re-running the
+identical script on CPU produced $34$ wins against $4$ losses, with scripts,
+seeds, data and model unchanged.
+
+The cause is that gradient computation on MPS is not reproducible \emph{across
+processes}: forward-only results are bit-identical between runs, the backward
+pass is not, and the discrepancy suffices to reorder an attribution ranking.
+Because the search is seeded by that ranking, a non-deterministic seed
+propagates into a different circuit and a different score; every gradient
+method inherits this. The harness now checks gradient determinism at session
+construction and refuses gradient-dependent experiments on MPS unless an
+environment variable opts out, and every such number here was produced on CPU.
+This is flagged because the affected hardware is the default for a large
+fraction of researchers running small-model interpretability on laptops, and
+because the failure is silent: nothing crashes, the numbers merely differ, by
+enough to invert a conclusion.
+
+% Part C (the LLM-agent experiment) is built and pilot-run but not at the
+% seed count its design calls for, so it is deliberately not a section here.
+% It is named as future work in Limitations instead. Promoting it back to a
+% section means restoring the text from git history and adding the results
+% table; do not do so on a pilot.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Two models, both small. \S\ref{sec:crossmodel} adds Pythia-160M and finds the
+direction robust and the magnitude architecture-dependent, but two points do
+not establish a trend, and neither model exceeds 160M parameters. The
+Pythia grid also covers only the discovered circuit across the three tasks,
+because no published head-level circuit exists for that model. As \S\ref{sec:mlp0} reports
+openly, MLP0 alone reproduces the full collapse, so readers who consider MLP0
+part of the embedding should read the all-but-MLP0 column of
+Table~\ref{tab:mlp0} as the result --- smaller, still large. Greater-than uses
+a two-token readout rather than the set-based probability difference of
+\citet{hanna2023}, so its absolute values are not comparable to that paper's,
+and no published head-level reference circuit exists for acronyms, so agreement
+with a human circuit is unavailable there. Scope is binary here --- heads
+versus heads-with-MLPs, plus the MLP0 decomposition; attention sublayers could
+be decomposed further into per-head query, key and value paths, and
+\S\ref{sec:edges} suggests the effect would grow rather than shrink, but that
+was not measured. No \emph{score} on MIB \citep{mueller2025} is reported: the
+circuits here are exported in MIB's submission format and validated
+structurally against its reference example, but running its evaluation
+additionally requires its datasets and harness, so the leaderboard number
+remains outstanding. Finally, a companion experiment asks what
+happens when an LLM agent makes these choices itself --- the harness drives one
+over the same engine and grades it on a held-out split, with a
+measurement-free control condition --- but it has been run only as a pilot and
+is therefore not reported here.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A sufficiency score without its ablation scope is not interpretable. The same
+circuit on the same prompts scores $1.071$ or $0.012$ depending on a choice
+individual papers rarely state, though
+\citet{miller2024} had already shown the field divided on it. The effect
+appears in every configuration measured, and is nearly invisible to the
+standard robustness analysis because it is concentrated in the standard
+protocol.
+
+Three recommendations follow. Report the ablation scope alongside every
+faithfulness number. Prefer the widest defensible scope, and where MLP0 is
+contested, report the all-but-MLP0 variant. And when a variance decomposition
+says a factor is minor, check whether it is minor in the regime you actually
+work in.
+
+\section*{Reproducibility}
+
+Code, seeds, a pinned environment and the JSON output of every experiment are
+released. Each table is generated from that JSON rather than transcribed, so a
+table cannot silently drift from the run that produced it. Everything runs on
+an 8\,GB Apple-Silicon laptop, the full $576$-cell grid in roughly one
+overnight run; gradient-dependent experiments must run on CPU
+(\S\ref{sec:determinism}), and the harness enforces this. The harness is also
+interactive: every measurement is exposed through a browser interface in which
+the scope control is a visible toggle rather than a buried default, in the
+tradition of tools such as \citet{aflalo2022}. A choice that is hard to see is
+a choice that goes unreported, which is how the field arrived here.

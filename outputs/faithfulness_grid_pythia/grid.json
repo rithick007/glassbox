@@ -1,0 +1,6283 @@
+{
+  "n_pairs": 64,
+  "cells": [
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8828279828719197,
+      "sufficiency_ci": [
+        0.47992465225932024,
+        1.1537319330304054
+      ],
+      "necessity": 1.9639298637797842,
+      "necessity_ci": [
+        1.6319037968811962,
+        2.2240654353256026
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.07433649493979107,
+      "sufficiency_ci": [
+        -0.7171332414388533,
+        0.47766537168627765
+      ],
+      "necessity": 1.309496735362029,
+      "necessity_ci": [
+        0.8247623992654298,
+        1.9299319963687729
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.3525231924105073,
+      "sufficiency_ci": [
+        -0.31952189151052424,
+        0.9034225445985206
+      ],
+      "necessity": 0.9427189851584992,
+      "necessity_ci": [
+        -0.5291461881276455,
+        1.9231282611908211
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.52829804010592,
+      "sufficiency_ci": [
+        -0.09522128471824556,
+        1.1012952606770994
+      ],
+      "necessity": 0.9144150218715974,
+      "necessity_ci": [
+        -0.0824906256036796,
+        1.8015145778171278
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0161728730719544,
+      "sufficiency_ci": [
+        0.8175197919167414,
+        1.2072029633927734
+      ],
+      "necessity": 0.6491524699587685,
+      "necessity_ci": [
+        0.478727647901055,
+        0.9275852249431733
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.00018949462402593714,
+      "sufficiency_ci": [
+        -0.00040857770719108345,
+        3.257214213588169e-05
+      ],
+      "necessity": 0.9999861163864642,
+      "necessity_ci": [
+        0.999947153336336,
+        1.0000261706712332
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.15590593621835794,
+      "sufficiency_ci": [
+        0.10107315488636598,
+        0.21291693501755152
+      ],
+      "necessity": 0.9907328600611135,
+      "necessity_ci": [
+        0.9793329195482267,
+        1.0018005015813678
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.12788143008996852,
+      "sufficiency_ci": [
+        0.07226893442711303,
+        0.1847601754021771
+      ],
+      "necessity": 0.9860533823625974,
+      "necessity_ci": [
+        0.953934387110105,
+        1.0058403396408018
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.7968177769515524,
+      "sufficiency_ci": [
+        0.6954388734146906,
+        0.8736363538799315
+      ],
+      "necessity": 16.16140167731334,
+      "necessity_ci": [
+        11.155738678556343,
+        22.749548122392365
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.02303016783001618,
+      "sufficiency_ci": [
+        -0.052716752753680415,
+        0.004219823925978859
+      ],
+      "necessity": 3.0413500674747804,
+      "necessity_ci": [
+        2.8428811649240164,
+        3.2544021770103706
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.5738864621030263,
+      "sufficiency_ci": [
+        0.5124702700845546,
+        0.634881196204209
+      ],
+      "necessity": 9.010548729320515,
+      "necessity_ci": [
+        7.800276545642607,
+        10.381840071052183
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.5374431877113297,
+      "sufficiency_ci": [
+        0.48078742963744664,
+        0.5912270910381583
+      ],
+      "necessity": 7.710016711835429,
+      "necessity_ci": [
+        6.7085022352002435,
+        8.821051750568246
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8764702339831173,
+      "sufficiency_ci": [
+        0.7139672851150165,
+        1.0377543393524629
+      ],
+      "necessity": 1.0711168200887777,
+      "necessity_ci": [
+        0.9670309135605731,
+        1.2540704024299547
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -1.3329768633659107,
+      "sufficiency_ci": [
+        -3.4913021601792766,
+        0.28005905199147213
+      ],
+      "necessity": 5.4173238862402,
+      "necessity_ci": [
+        0.8770769210736741,
+        14.209835863075845
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.6331564919222089,
+      "sufficiency_ci": [
+        0.3791228208287029,
+        0.9642319312582562
+      ],
+      "necessity": 0.9695410251805545,
+      "necessity_ci": [
+        0.9119906426777241,
+        1.0247645125189606
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7725910102347827,
+      "sufficiency_ci": [
+        0.40284221525562275,
+        1.2072137728749697
+      ],
+      "necessity": 0.9405967117374738,
+      "necessity_ci": [
+        0.8721485575861733,
+        1.0033104752970854
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9098232902359208,
+      "sufficiency_ci": [
+        0.734791523439394,
+        1.1067626818149445
+      ],
+      "necessity": 1.0082004541342715,
+      "necessity_ci": [
+        0.9464589654668291,
+        1.0879368825213225
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -5.78500968239963e-06,
+      "sufficiency_ci": [
+        -2.652527154015681e-05,
+        1.1138462040844557e-05
+      ],
+      "necessity": 1.0000000248174499,
+      "necessity_ci": [
+        0.9999999995111102,
+        1.000000054537035
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.13526937547656073,
+      "sufficiency_ci": [
+        0.07757191248748996,
+        0.1898899447687841
+      ],
+      "necessity": 1.0057614630133693,
+      "necessity_ci": [
+        0.9984778228057661,
+        1.0137974411886246
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.12760204779732895,
+      "sufficiency_ci": [
+        0.07618655129888774,
+        0.17826136422351213
+      ],
+      "necessity": 1.00525728802236,
+      "necessity_ci": [
+        0.9934568461419973,
+        1.0203247179802586
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.6472247045129145,
+      "sufficiency_ci": [
+        0.48384054167180013,
+        0.7690288692357675
+      ],
+      "necessity": 1.0004254516189026,
+      "necessity_ci": [
+        0.9712599543255234,
+        1.0295791270315588
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.5169033766342057,
+      "sufficiency_ci": [
+        0.506927942728602,
+        0.5270892645788332
+      ],
+      "necessity": 0.5556069170756447,
+      "necessity_ci": [
+        0.5401179048334296,
+        0.5721228074323651
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.5375205516479729,
+      "sufficiency_ci": [
+        0.48325945141213805,
+        0.5898993641255724
+      ],
+      "necessity": 0.9085868991574976,
+      "necessity_ci": [
+        0.8861469155032966,
+        0.9304077197193573
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.4855430241959038,
+      "sufficiency_ci": [
+        0.42865680498323805,
+        0.5398558710619195
+      ],
+      "necessity": 0.9233575500843721,
+      "necessity_ci": [
+        0.9006154786587476,
+        0.944962508087353
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.06396315624294659,
+      "sufficiency_ci": [
+        0.02427842323757473,
+        0.1015896379471998
+      ],
+      "necessity": 1.2835561577193582,
+      "necessity_ci": [
+        1.0547868924185024,
+        1.534002902837357
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.07433649493979107,
+      "sufficiency_ci": [
+        -0.7171332414388533,
+        0.47766537168627765
+      ],
+      "necessity": 1.309496735362029,
+      "necessity_ci": [
+        0.8247623992654298,
+        1.9299319963687729
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.027430208337810295,
+      "sufficiency_ci": [
+        -0.14371473743164015,
+        0.18530292394189607
+      ],
+      "necessity": 1.2823193659074394,
+      "necessity_ci": [
+        0.9353313032151289,
+        1.6845013027520614
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.1774992927322515,
+      "sufficiency_ci": [
+        -0.11676468641008837,
+        0.5127367619544148
+      ],
+      "necessity": 1.4963191196233891,
+      "necessity_ci": [
+        0.8522212435817492,
+        2.2280382789125874
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.067350573031775,
+      "sufficiency_ci": [
+        0.03726516365213261,
+        0.10009899473285731
+      ],
+      "necessity": 0.9739304366912626,
+      "necessity_ci": [
+        0.888687308730984,
+        1.0534911710407107
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.00018949462402593714,
+      "sufficiency_ci": [
+        -0.00040857770719108345,
+        3.257214213588169e-05
+      ],
+      "necessity": 0.9999861163864642,
+      "necessity_ci": [
+        0.999947153336336,
+        1.0000261706712332
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.005321311223259536,
+      "sufficiency_ci": [
+        -0.011756343955061054,
+        0.021429818375705043
+      ],
+      "necessity": 1.0053019105996515,
+      "necessity_ci": [
+        0.9966252684449443,
+        1.0166218455229472
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.0037560893080129014,
+      "sufficiency_ci": [
+        -0.01535385655204456,
+        0.020613101757151392
+      ],
+      "necessity": 0.9999898790546013,
+      "necessity_ci": [
+        0.9794821364337265,
+        1.01654052818283
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.04143207876012798,
+      "sufficiency_ci": [
+        0.0022178474898049798,
+        0.08062743418555618
+      ],
+      "necessity": 22.023626750729537,
+      "necessity_ci": [
+        18.729875036290274,
+        25.623994739258414
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.02303016783001618,
+      "sufficiency_ci": [
+        -0.052716752753680415,
+        0.004219823925978859
+      ],
+      "necessity": 3.0413500674747804,
+      "necessity_ci": [
+        2.8428811649240164,
+        3.2544021770103706
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.29828399722058113,
+      "sufficiency_ci": [
+        0.2616625101718946,
+        0.3357174166778743
+      ],
+      "necessity": 9.281595703293473,
+      "necessity_ci": [
+        7.955677419953005,
+        10.75322148085919
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.30189707503097923,
+      "sufficiency_ci": [
+        0.26392943541907576,
+        0.3405763733115938
+      ],
+      "necessity": 8.326288313114775,
+      "necessity_ci": [
+        7.166218686007722,
+        9.56764472279627
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.026831831073225818,
+      "sufficiency_ci": [
+        -0.07630327024344842,
+        0.02281678472274204
+      ],
+      "necessity": 1.002275469122493,
+      "necessity_ci": [
+        0.9853663815559516,
+        1.0190340984869732
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -1.3329768633659107,
+      "sufficiency_ci": [
+        -3.4913021601792766,
+        0.28005905199147213
+      ],
+      "necessity": 5.4173238862402,
+      "necessity_ci": [
+        0.8770769210736741,
+        14.209835863075845
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.10894021835279767,
+      "sufficiency_ci": [
+        -0.07772543768205788,
+        0.2804497118342188
+      ],
+      "necessity": 0.9637368339728035,
+      "necessity_ci": [
+        0.9149097142307823,
+        1.0086717435713208
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.16273158822016043,
+      "sufficiency_ci": [
+        -0.6368827213417172,
+        0.24641503172760298
+      ],
+      "necessity": 0.9183355854489521,
+      "necessity_ci": [
+        0.7768215901059106,
+        1.0164433594251019
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.0025109158343764293,
+      "sufficiency_ci": [
+        -0.04188657247868502,
+        0.03440807915578884
+      ],
+      "necessity": 0.9990877077615072,
+      "necessity_ci": [
+        0.9867651746456879,
+        1.013014804782939
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -5.78500968239963e-06,
+      "sufficiency_ci": [
+        -2.652527154015681e-05,
+        1.1138462040844557e-05
+      ],
+      "necessity": 1.0000000248174499,
+      "necessity_ci": [
+        0.9999999995111102,
+        1.000000054537035
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.02278857364926682,
+      "sufficiency_ci": [
+        -0.01352848057730686,
+        0.056215794551039304
+      ],
+      "necessity": 0.9997697277039954,
+      "necessity_ci": [
+        0.9943036334439138,
+        1.0045982500146222
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.02314804963238382,
+      "sufficiency_ci": [
+        -0.0071248153664404505,
+        0.05632360798476625
+      ],
+      "necessity": 1.0076694043295353,
+      "necessity_ci": [
+        0.9994575100898534,
+        1.0209993716030479
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.03935422966458528,
+      "sufficiency_ci": [
+        -0.10755550475953893,
+        0.025327570679492012
+      ],
+      "necessity": 0.9718204420526679,
+      "necessity_ci": [
+        0.9512335420182406,
+        0.9929812049736795
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.5169033766342057,
+      "sufficiency_ci": [
+        0.506927942728602,
+        0.5270892645788332
+      ],
+      "necessity": 0.5556069170756447,
+      "necessity_ci": [
+        0.5401179048334296,
+        0.5721228074323651
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.3086598374016406,
+      "sufficiency_ci": [
+        0.24815140294127014,
+        0.3651888525837187
+      ],
+      "necessity": 0.919254294256184,
+      "necessity_ci": [
+        0.8955969043908145,
+        0.942685261916234
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.3027433455059118,
+      "sufficiency_ci": [
+        0.24587646821891454,
+        0.3601726090058513
+      ],
+      "necessity": 0.9389928095203804,
+      "necessity_ci": [
+        0.9163371354540276,
+        0.9618785951299413
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9786035035279637,
+      "sufficiency_ci": [
+        0.836548098386732,
+        1.1021077574553708
+      ],
+      "necessity": 2.3635275506913156,
+      "necessity_ci": [
+        2.063826432073603,
+        2.7481038934919546
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.3182281602789521,
+      "sufficiency_ci": [
+        -0.41708785571434925,
+        1.1688414494426076
+      ],
+      "necessity": 1.2402740145581588,
+      "necessity_ci": [
+        -0.06284463791860234,
+        2.4374114273434864
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": -1.9806892070429143,
+      "sufficiency_ci": [
+        -8.090558738254076,
+        1.6730512327779787
+      ],
+      "necessity": -4.586572477345434,
+      "necessity_ci": [
+        -13.250490741646646,
+        1.4056441091896017
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.5200586980017863,
+      "sufficiency_ci": [
+        -2.1951089447507734,
+        0.5215038854157364
+      ],
+      "necessity": 2.138237487720161,
+      "necessity_ci": [
+        0.7268352550866487,
+        3.807249471520579
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9919764873865506,
+      "sufficiency_ci": [
+        0.7835364705180462,
+        1.1697209124142696
+      ],
+      "necessity": 0.5612087102169165,
+      "necessity_ci": [
+        0.46471016485321076,
+        0.6843062960429057
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.06031915917435977,
+      "sufficiency_ci": [
+        -0.002828322716563537,
+        0.18343608124467023
+      ],
+      "necessity": 0.9936345187083576,
+      "necessity_ci": [
+        0.9816877631557969,
+        1.0006488500510262
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": -1.373999925953065,
+      "sufficiency_ci": [
+        -3.658880845170211,
+        0.09544190324179468
+      ],
+      "necessity": 0.8802015565952341,
+      "necessity_ci": [
+        0.7421343148839992,
+        0.9796192543881468
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.4042261280330209,
+      "sufficiency_ci": [
+        -1.0035085319533144,
+        0.05463226028517364
+      ],
+      "necessity": 1.1105296330632688,
+      "necessity_ci": [
+        0.9160422857267579,
+        1.433072390397517
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.6960660988420677,
+      "sufficiency_ci": [
+        0.6069004009849909,
+        0.7751383488552033
+      ],
+      "necessity": 42.18546267737007,
+      "necessity_ci": [
+        26.58633078857678,
+        62.21975868490653
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.05502869972283649,
+      "sufficiency_ci": [
+        -0.07974384460267363,
+        -0.032556128016671085
+      ],
+      "necessity": 3.859589053644221,
+      "necessity_ci": [
+        3.553188834246805,
+        4.18425055553733
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.4416004526690972,
+      "sufficiency_ci": [
+        0.3816178522651284,
+        0.5031665788617136
+      ],
+      "necessity": 11.965355543155477,
+      "necessity_ci": [
+        10.243576605465265,
+        13.869291355764945
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.39368735429903834,
+      "sufficiency_ci": [
+        0.33687774699782486,
+        0.45791847535362873
+      ],
+      "necessity": 10.940969433352574,
+      "necessity_ci": [
+        8.816478962466064,
+        13.326798829734177
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8560073027929365,
+      "sufficiency_ci": [
+        0.6914473114325833,
+        1.0086808349263865
+      ],
+      "necessity": 1.025249416339274,
+      "necessity_ci": [
+        0.9890316533212704,
+        1.0641279129783798
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.2439693781311863,
+      "sufficiency_ci": [
+        -1.7020356621842008,
+        0.8702016397551267
+      ],
+      "necessity": 0.8785213830729846,
+      "necessity_ci": [
+        -0.05066350870253154,
+        1.6860127714686781
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.2585147819669372,
+      "sufficiency_ci": [
+        -0.2543497860769185,
+        0.6291886424036671
+      ],
+      "necessity": 1.0531052431634114,
+      "necessity_ci": [
+        0.9614231890110012,
+        1.1859122715149926
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 2.6520067908985214,
+      "sufficiency_ci": [
+        -0.050585283091366486,
+        7.453855261057935
+      ],
+      "necessity": 0.6855296537759694,
+      "necessity_ci": [
+        0.07134573741914195,
+        1.0530271187593099
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8643698075133895,
+      "sufficiency_ci": [
+        0.6675149498595278,
+        1.0525839676233202
+      ],
+      "necessity": 1.0394739387223055,
+      "necessity_ci": [
+        0.9810875459712335,
+        1.1017206070382084
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.0021116938553708514,
+      "sufficiency_ci": [
+        -0.0071150774653718305,
+        0.0007303438189356515
+      ],
+      "necessity": 1.000013436783979,
+      "necessity_ci": [
+        0.999999576463771,
+        1.0000406921350926
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": -2.6039797863694143,
+      "sufficiency_ci": [
+        -7.580435495513748,
+        0.05641169234381943
+      ],
+      "necessity": 1.04026059188521,
+      "necessity_ci": [
+        0.9640657776199076,
+        1.1559398811942359
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -1.1454120674569814,
+      "sufficiency_ci": [
+        -2.7168953898780397,
+        0.041109224294384426
+      ],
+      "necessity": 1.032365972319011,
+      "necessity_ci": [
+        0.9581963528567575,
+        1.141308634618392
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.5589182208952438,
+      "sufficiency_ci": [
+        0.4322700768603221,
+        0.6769492453852397
+      ],
+      "necessity": 0.9947508484912259,
+      "necessity_ci": [
+        0.9469604055525653,
+        1.0439218602824283
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.48933540306178375,
+      "sufficiency_ci": [
+        0.4729635792936964,
+        0.5050445562579633
+      ],
+      "necessity": 0.5756647367708482,
+      "necessity_ci": [
+        0.560025080415652,
+        0.5915053486766777
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.4197453395963389,
+      "sufficiency_ci": [
+        0.35719265914471143,
+        0.4807005462731092
+      ],
+      "necessity": 1.0526059643909587,
+      "necessity_ci": [
+        0.9701081044980148,
+        1.1483024744183932
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "swap",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.35265305164306854,
+      "sufficiency_ci": [
+        0.29159062435836836,
+        0.4183280682732998
+      ],
+      "necessity": 0.9890201131270633,
+      "necessity_ci": [
+        0.9449768483860208,
+        1.0440159782874152
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.3561743064944389,
+      "sufficiency_ci": [
+        0.04885633449083671,
+        0.9408936706419995
+      ],
+      "necessity": -6.310407517472835,
+      "necessity_ci": [
+        -21.70180353764737,
+        1.5337420575580607
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.3182281602789521,
+      "sufficiency_ci": [
+        -0.41708785571434925,
+        1.1688414494426076
+      ],
+      "necessity": 1.2402740145581588,
+      "necessity_ci": [
+        -0.06284463791860234,
+        2.4374114273434864
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.3069448474639946,
+      "sufficiency_ci": [
+        -0.05731840390943485,
+        0.7558420234048422
+      ],
+      "necessity": 1.360842268916844,
+      "necessity_ci": [
+        0.6392312498492527,
+        2.1659535154290004
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -1.1753132982161423,
+      "sufficiency_ci": [
+        -3.7447163565156254,
+        0.27829686328852044
+      ],
+      "necessity": 2.119197183280157,
+      "necessity_ci": [
+        -6.824033056413436,
+        12.641135164780659
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.012340216862288407,
+      "sufficiency_ci": [
+        -0.18505695005114786,
+        0.08717825750312679
+      ],
+      "necessity": 1.0763269503421304,
+      "necessity_ci": [
+        0.8366733971343847,
+        1.4703081134268272
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.06031915917435977,
+      "sufficiency_ci": [
+        -0.002828322716563537,
+        0.18343608124467023
+      ],
+      "necessity": 0.9936345187083576,
+      "necessity_ci": [
+        0.9816877631557969,
+        1.0006488500510262
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.011790857895390219,
+      "sufficiency_ci": [
+        -0.228155608644043,
+        0.35859532234204916
+      ],
+      "necessity": 1.057567897424291,
+      "necessity_ci": [
+        0.9408132425046828,
+        1.2204005074494002
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.2102119812785714,
+      "sufficiency_ci": [
+        -0.6927365932533042,
+        0.0825926829259762
+      ],
+      "necessity": 1.1084186935882532,
+      "necessity_ci": [
+        0.9462044672679389,
+        1.3622560068950424
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.059059798766834815,
+      "sufficiency_ci": [
+        0.02180811207561274,
+        0.09469102299735492
+      ],
+      "necessity": 49.27510122800557,
+      "necessity_ci": [
+        37.35751614491085,
+        63.53556315588873
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.05502869972283649,
+      "sufficiency_ci": [
+        -0.07974384460267363,
+        -0.032556128016671085
+      ],
+      "necessity": 3.859589053644221,
+      "necessity_ci": [
+        3.553188834246805,
+        4.18425055553733
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.19848615845598425,
+      "sufficiency_ci": [
+        0.16395757637287356,
+        0.2327892807477792
+      ],
+      "necessity": 12.85573546147439,
+      "necessity_ci": [
+        10.815330852799574,
+        15.148006095144384
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.1904833662145685,
+      "sufficiency_ci": [
+        0.15108543257799772,
+        0.22821443688179327
+      ],
+      "necessity": 12.123021488842808,
+      "necessity_ci": [
+        9.724937016016558,
+        14.926219674286754
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.08274275943939409,
+      "sufficiency_ci": [
+        -0.05248392572990238,
+        0.30426503818743666
+      ],
+      "necessity": 0.8374310418670576,
+      "necessity_ci": [
+        0.5274591136799778,
+        1.0003715113881775
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.2439693781311863,
+      "sufficiency_ci": [
+        -1.7020356621842008,
+        0.8702016397551267
+      ],
+      "necessity": 0.8785213830729846,
+      "necessity_ci": [
+        -0.05066350870253154,
+        1.6860127714686781
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.03701895341977723,
+      "sufficiency_ci": [
+        -0.1407341188728375,
+        0.19491933458027438
+      ],
+      "necessity": 0.994321864012014,
+      "necessity_ci": [
+        0.9217460661446331,
+        1.06946406718986
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.21729452950323566,
+      "sufficiency_ci": [
+        -1.1266905737171558,
+        0.36755392272158544
+      ],
+      "necessity": 0.46999501076454897,
+      "necessity_ci": [
+        -0.46820916223802633,
+        1.0024730222969869
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.034699328121457804,
+      "sufficiency_ci": [
+        -0.10819693046626846,
+        0.020450661677631037
+      ],
+      "necessity": 1.0531488860013558,
+      "necessity_ci": [
+        0.9922139245681255,
+        1.162892453885585
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.0021116938553708514,
+      "sufficiency_ci": [
+        -0.0071150774653718305,
+        0.0007303438189356515
+      ],
+      "necessity": 1.000013436783979,
+      "necessity_ci": [
+        0.999999576463771,
+        1.0000406921350926
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": -0.07353213498088203,
+      "sufficiency_ci": [
+        -0.3454336765396892,
+        0.14845224522079806
+      ],
+      "necessity": 0.9398796655795775,
+      "necessity_ci": [
+        0.829047179446767,
+        1.017758280430845
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": -0.09571807308278726,
+      "sufficiency_ci": [
+        -0.2828853323283173,
+        0.03053046321120639
+      ],
+      "necessity": 0.9274745476601269,
+      "necessity_ci": [
+        0.7987597407539865,
+        1.0014195969912016
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.007650334864352628,
+      "sufficiency_ci": [
+        -0.05923531309327391,
+        0.04034509637745446
+      ],
+      "necessity": 0.9533526845002941,
+      "necessity_ci": [
+        0.9337884168683686,
+        0.9749552494304351
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.48933540306178375,
+      "sufficiency_ci": [
+        0.4729635792936964,
+        0.5050445562579633
+      ],
+      "necessity": 0.5756647367708482,
+      "necessity_ci": [
+        0.560025080415652,
+        0.5915053486766777
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.22866743366838618,
+      "sufficiency_ci": [
+        0.17557599661814335,
+        0.2822309050986849
+      ],
+      "necessity": 1.0822145474937976,
+      "necessity_ci": [
+        1.0032767950755503,
+        1.172931307889081
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "ioi",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "abc",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.19353650280901025,
+      "sufficiency_ci": [
+        0.14155889244708936,
+        0.24286282056829994
+      ],
+      "necessity": 1.001067689851876,
+      "necessity_ci": [
+        0.9512120441232642,
+        1.0636369786603264
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9326191430729861,
+      "sufficiency_ci": [
+        0.8906047575293287,
+        0.9769632780899141
+      ],
+      "necessity": 1.9862129455165507,
+      "necessity_ci": [
+        1.7521339878322448,
+        2.238036480282523
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.05840253922334409,
+      "sufficiency_ci": [
+        -0.12445575220297452,
+        0.01192992569845246
+      ],
+      "necessity": 1.8282442371873135,
+      "necessity_ci": [
+        1.5436017792557877,
+        2.152496544561027
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9568379997478514,
+      "sufficiency_ci": [
+        0.9037789425983987,
+        1.013758065687581
+      ],
+      "necessity": 2.012611781966761,
+      "necessity_ci": [
+        1.7653174964468754,
+        2.277951165255742
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9506016546833864,
+      "sufficiency_ci": [
+        0.8967351910859869,
+        1.0061130599090182
+      ],
+      "necessity": 2.0075678267587946,
+      "necessity_ci": [
+        1.7557240888268073,
+        2.275136065296129
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0201249251193334,
+      "sufficiency_ci": [
+        0.9423849695495602,
+        1.1089200225780822
+      ],
+      "necessity": 0.5606230222310478,
+      "necessity_ci": [
+        0.08188016230812824,
+        0.8387668982443843
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.1477931715711276,
+      "sufficiency_ci": [
+        -0.24406921607696874,
+        -0.05487883902831446
+      ],
+      "necessity": 0.9539186022174043,
+      "necessity_ci": [
+        0.9226143151826423,
+        0.979343742462624
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.0330058507033406,
+      "sufficiency_ci": [
+        0.9624124342011148,
+        1.1153755008960375
+      ],
+      "necessity": 0.5733378032026067,
+      "necessity_ci": [
+        0.08815564287410947,
+        0.8544136250777906
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.031275056649119,
+      "sufficiency_ci": [
+        0.9629722713805241,
+        1.1123397132324162
+      ],
+      "necessity": 0.5786256561963916,
+      "necessity_ci": [
+        0.0981783700735887,
+        0.8606066652773033
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9279656267538448,
+      "sufficiency_ci": [
+        0.9168598342559494,
+        0.9379202699791542
+      ],
+      "necessity": 23.843656708536408,
+      "necessity_ci": [
+        18.81089816969622,
+        29.67204573612388
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.24903505029625633,
+      "sufficiency_ci": [
+        0.21333376020692377,
+        0.28398266789107207
+      ],
+      "necessity": 6.045860156169676,
+      "necessity_ci": [
+        5.849876067406918,
+        6.254755381045194
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9116337776476479,
+      "sufficiency_ci": [
+        0.892587759865527,
+        0.9279571239261014
+      ],
+      "necessity": 24.28234228039843,
+      "necessity_ci": [
+        19.353876466616967,
+        30.084298240033963
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9085791308720996,
+      "sufficiency_ci": [
+        0.886666217732266,
+        0.926900673280779
+      ],
+      "necessity": 24.754748036158404,
+      "necessity_ci": [
+        19.454962440333343,
+        30.97875072935024
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.7864464321587747,
+      "sufficiency_ci": [
+        0.7461171571690448,
+        0.8252339602356685
+      ],
+      "necessity": 1.0005287857551597,
+      "necessity_ci": [
+        0.9968267158219062,
+        1.003968570312082
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.44961623408009854,
+      "sufficiency_ci": [
+        -0.2640712260521951,
+        1.2050266620517442
+      ],
+      "necessity": 1.665831866636045,
+      "necessity_ci": [
+        0.7313390658039973,
+        3.0208259250477467
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7940858426408314,
+      "sufficiency_ci": [
+        0.7475052059390823,
+        0.840786606919257
+      ],
+      "necessity": 1.009380498891953,
+      "necessity_ci": [
+        1.0035632196937114,
+        1.0155111045915062
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7914427098776488,
+      "sufficiency_ci": [
+        0.7444962575537726,
+        0.837998680986075
+      ],
+      "necessity": 1.0071308074714695,
+      "necessity_ci": [
+        1.0009812433928407,
+        1.0134843588590075
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9774172653504787,
+      "sufficiency_ci": [
+        0.8717113939997198,
+        1.0874666278677865
+      ],
+      "necessity": 0.9756298945340535,
+      "necessity_ci": [
+        0.9197299573935283,
+        1.006055266075388
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.00566370034761452,
+      "sufficiency_ci": [
+        -0.03911937013124536,
+        0.058277943008472076
+      ],
+      "necessity": 1.000017894058118,
+      "necessity_ci": [
+        1.0000004466868606,
+        1.0000523646769635
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9840359400174667,
+      "sufficiency_ci": [
+        0.8827416729218934,
+        1.0880012133687111
+      ],
+      "necessity": 0.9962507584664198,
+      "necessity_ci": [
+        0.9345537991153751,
+        1.0337875453186585
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9828816915249354,
+      "sufficiency_ci": [
+        0.8850172020349695,
+        1.0823277774060525
+      ],
+      "necessity": 0.9913389425196774,
+      "necessity_ci": [
+        0.9293092290329656,
+        1.0297863323141005
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8956054677683886,
+      "sufficiency_ci": [
+        0.8800565254777531,
+        0.9100915879711482
+      ],
+      "necessity": 0.9955719061992598,
+      "necessity_ci": [
+        0.9918615217736513,
+        0.9996224313532563
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.8305678956878865,
+      "sufficiency_ci": [
+        0.8246217151396692,
+        0.8365232274774228
+      ],
+      "necessity": 0.8487837599401176,
+      "necessity_ci": [
+        0.8303646637941042,
+        0.8679826592966451
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.88788689369078,
+      "sufficiency_ci": [
+        0.871407977384021,
+        0.9032309261329683
+      ],
+      "necessity": 1.0170907825823325,
+      "necessity_ci": [
+        1.0092715430794041,
+        1.0253047300945908
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8852113038362475,
+      "sufficiency_ci": [
+        0.8682896422975531,
+        0.9011301372184934
+      ],
+      "necessity": 1.0097869472646146,
+      "necessity_ci": [
+        1.0020835862814117,
+        1.0176787538008014
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.3124917555370768,
+      "sufficiency_ci": [
+        0.3659586608634816,
+        2.6662195423155013
+      ],
+      "necessity": -3.745987689251951,
+      "necessity_ci": [
+        -12.999139208997287,
+        2.0341763888206414
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.07256460183244173,
+      "sufficiency_ci": [
+        -0.13663789211179478,
+        -0.0033208502562001533
+      ],
+      "necessity": 1.626232758986875,
+      "necessity_ci": [
+        1.1167727314562104,
+        2.0941009929156698
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.1554492926761706,
+      "sufficiency_ci": [
+        0.9506297861334789,
+        1.3756693352267781
+      ],
+      "necessity": 2.370629747991965,
+      "necessity_ci": [
+        -0.26833011086998104,
+        5.274512709795708
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.2360841879758746,
+      "sufficiency_ci": [
+        0.7304490402974092,
+        1.846930547244886
+      ],
+      "necessity": -8.946374011091748,
+      "necessity_ci": [
+        -19.922347512039448,
+        -0.38138720543515875
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9676297901769683,
+      "sufficiency_ci": [
+        0.8002599477727728,
+        1.189113826759864
+      ],
+      "necessity": 0.20472824109728902,
+      "necessity_ci": [
+        -0.6125303316919891,
+        0.7782666008752235
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.10389548588860102,
+      "sufficiency_ci": [
+        -0.1954194680902036,
+        -0.0006087335787319514
+      ],
+      "necessity": 0.9263021321568865,
+      "necessity_ci": [
+        0.8302186010697764,
+        0.9858788686952132
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8821062952808343,
+      "sufficiency_ci": [
+        0.5235261118163411,
+        1.1825269782254955
+      ],
+      "necessity": 0.7689732287746441,
+      "necessity_ci": [
+        -0.08335958263686374,
+        1.5291441777079668
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.1468002085449762,
+      "sufficiency_ci": [
+        0.4522642935083248,
+        1.9835688159480698
+      ],
+      "necessity": 0.9656384024896416,
+      "necessity_ci": [
+        -3.2347396248315508,
+        4.590141494917516
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9262393932347399,
+      "sufficiency_ci": [
+        0.9108757587457271,
+        0.9394819559261253
+      ],
+      "necessity": 21.473209922267635,
+      "necessity_ci": [
+        14.399332955187678,
+        30.709908611155537
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.23327486254806054,
+      "sufficiency_ci": [
+        0.20096155453439893,
+        0.26618762294639225
+      ],
+      "necessity": 5.822851254489314,
+      "necessity_ci": [
+        5.612050462669043,
+        6.047456636299956
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.894848298312305,
+      "sufficiency_ci": [
+        0.8609756736344559,
+        0.922296393239672
+      ],
+      "necessity": 43.133495962625084,
+      "necessity_ci": [
+        29.701143596339303,
+        57.94307086418971
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8739549128457224,
+      "sufficiency_ci": [
+        0.7979177060604875,
+        0.9223399628510452
+      ],
+      "necessity": 33.04745413640289,
+      "necessity_ci": [
+        23.810983529283213,
+        43.236588067050356
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": -0.9332064917052034,
+      "sufficiency_ci": [
+        -5.955037740331942,
+        1.9055992739884964
+      ],
+      "necessity": 1.0467805830138603,
+      "necessity_ci": [
+        0.9561011322308955,
+        1.2089379717645072
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.09027306712083462,
+      "sufficiency_ci": [
+        -0.19330080784998377,
+        0.3649116167346312
+      ],
+      "necessity": 1.2373259414147526,
+      "necessity_ci": [
+        0.9047328545037527,
+        1.589928699454551
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.16614616332346338,
+      "sufficiency_ci": [
+        -1.1029732642112196,
+        1.1008003168008698
+      ],
+      "necessity": 0.9095595161597534,
+      "necessity_ci": [
+        0.6758504068262677,
+        1.0646758031130563
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.5390938353787453,
+      "sufficiency_ci": [
+        -0.5348693207343116,
+        1.2994285083173795
+      ],
+      "necessity": 0.9644288721080622,
+      "necessity_ci": [
+        0.8601491460377972,
+        1.0660651953371552
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.6314725211135379,
+      "sufficiency_ci": [
+        0.33507866758195487,
+        0.8797475772557766
+      ],
+      "necessity": 0.9835194075389229,
+      "necessity_ci": [
+        0.9686900354738855,
+        0.9970559827664918
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.09764763239649349,
+      "sufficiency_ci": [
+        -0.37704097938134534,
+        0.07424207122949925
+      ],
+      "necessity": 1.000003092085069,
+      "necessity_ci": [
+        0.999999531728903,
+        1.0000092814572858
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.6025931714846329,
+      "sufficiency_ci": [
+        0.7708771170354216,
+        2.9705480876108155
+      ],
+      "necessity": 1.092789370577675,
+      "necessity_ci": [
+        0.9078584310534368,
+        1.3791650963152786
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8762712520828994,
+      "sufficiency_ci": [
+        0.5576357048106507,
+        1.2421366084338865
+      ],
+      "necessity": 0.9931684697527219,
+      "necessity_ci": [
+        0.9502760090092826,
+        1.040484806139713
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8491292073227499,
+      "sufficiency_ci": [
+        0.8211344577156855,
+        0.8730475251905826
+      ],
+      "necessity": 0.9852571103630952,
+      "necessity_ci": [
+        0.9804817397566921,
+        0.9898465709992644
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.8298516140963517,
+      "sufficiency_ci": [
+        0.8245481325034987,
+        0.8348715595582703
+      ],
+      "necessity": 0.8288940236124005,
+      "necessity_ci": [
+        0.8112110455646789,
+        0.8472923779870603
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8122319674535868,
+      "sufficiency_ci": [
+        0.7660269697462758,
+        0.8515132350006271
+      ],
+      "necessity": 0.9771610209713811,
+      "necessity_ci": [
+        0.9689478608057571,
+        0.9852915129490972
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8160149727793671,
+      "sufficiency_ci": [
+        0.7580788893068352,
+        0.8596714855021667
+      ],
+      "necessity": 0.9763875147159843,
+      "necessity_ci": [
+        0.9631484439357921,
+        0.9883711935707676
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8888810695759758,
+      "sufficiency_ci": [
+        0.84346624284925,
+        0.9375906012890279
+      ],
+      "necessity": 3.1129931812085423,
+      "necessity_ci": [
+        2.637897483041666,
+        3.629062543210364
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.09430258498462914,
+      "sufficiency_ci": [
+        -0.14798055490726955,
+        -0.04094202151355657
+      ],
+      "necessity": 2.0579976561493627,
+      "necessity_ci": [
+        1.756862287259515,
+        2.3798774641474387
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9572932511123778,
+      "sufficiency_ci": [
+        0.8969581955051033,
+        1.0234687942106013
+      ],
+      "necessity": 3.1183958931450495,
+      "necessity_ci": [
+        2.6602958932134007,
+        3.5964059646170607
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9478180584426504,
+      "sufficiency_ci": [
+        0.8824799190405174,
+        1.022717902954312
+      ],
+      "necessity": 3.1065788304620994,
+      "necessity_ci": [
+        2.636571118335852,
+        3.6055272058783503
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.2602072345442443,
+      "sufficiency_ci": [
+        0.8970332783376506,
+        1.8803322622018168
+      ],
+      "necessity": -0.014131752393982781,
+      "necessity_ci": [
+        -3.0894233161581632,
+        1.6583668054488345
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.19358577508836572,
+      "sufficiency_ci": [
+        -0.30412382926624876,
+        -0.09914282674391417
+      ],
+      "necessity": 0.9690893723057462,
+      "necessity_ci": [
+        0.9511056907705298,
+        0.9846152413330833
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9985294235094038,
+      "sufficiency_ci": [
+        0.8767314194876593,
+        1.1326489612373623
+      ],
+      "necessity": 1.382640023259988,
+      "necessity_ci": [
+        1.065059022866967,
+        1.672201157790849
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.0110294468994006,
+      "sufficiency_ci": [
+        0.8847007369644813,
+        1.158288848221585
+      ],
+      "necessity": 1.4032754456642909,
+      "necessity_ci": [
+        1.0765845989118876,
+        1.714840028086641
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8752781604963696,
+      "sufficiency_ci": [
+        0.8587241680521548,
+        0.8911039093173528
+      ],
+      "necessity": 60.0135038710432,
+      "necessity_ci": [
+        50.13061902640483,
+        69.89519680662507
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2586288872549054,
+      "sufficiency_ci": [
+        0.23299288706645316,
+        0.284045348241607
+      ],
+      "necessity": 6.387420705492338,
+      "necessity_ci": [
+        6.283480521068381,
+        6.487635419202298
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8201294481637358,
+      "sufficiency_ci": [
+        0.7874105494606105,
+        0.8499978917083636
+      ],
+      "necessity": 66.8647032264872,
+      "necessity_ci": [
+        55.87578710852442,
+        78.59572170443661
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8158236258196238,
+      "sufficiency_ci": [
+        0.7862806294306411,
+        0.8436983505082073
+      ],
+      "necessity": 63.4586657185556,
+      "necessity_ci": [
+        53.842797149182736,
+        73.59402563403819
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.7922287646000644,
+      "sufficiency_ci": [
+        0.74309653917401,
+        0.8459063910535167
+      ],
+      "necessity": 0.9997904505357242,
+      "necessity_ci": [
+        0.9955601190300625,
+        1.0041301244230887
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -1.1102813952524258,
+      "sufficiency_ci": [
+        -5.312808806218669,
+        1.5797182738310276
+      ],
+      "necessity": 1.1890956556709107,
+      "necessity_ci": [
+        -1.7461380608075268,
+        4.19424150109283
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8296340550584252,
+      "sufficiency_ci": [
+        0.7772012785591006,
+        0.8842499283384347
+      ],
+      "necessity": 0.9961853386204695,
+      "necessity_ci": [
+        0.9832461108170559,
+        1.0096666945857817
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8184460343587602,
+      "sufficiency_ci": [
+        0.7637082767716364,
+        0.880868973401414
+      ],
+      "necessity": 1.0033431904823005,
+      "necessity_ci": [
+        0.9884296800102376,
+        1.017920893698369
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0527858230272424,
+      "sufficiency_ci": [
+        0.7699869268630714,
+        1.5308312872596448
+      ],
+      "necessity": 1.0969173450474208,
+      "necessity_ci": [
+        0.9937228157474758,
+        1.2880413737927932
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.011982483046226523,
+      "sufficiency_ci": [
+        -0.029676491384588603,
+        0.00601619632940805
+      ],
+      "necessity": 1.0000028865049502,
+      "necessity_ci": [
+        1.0000012347650742,
+        1.0000048889184945
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7225744572412017,
+      "sufficiency_ci": [
+        0.38270063283127803,
+        0.9426269385786545
+      ],
+      "necessity": 1.0843219609646173,
+      "necessity_ci": [
+        0.9640533407107063,
+        1.3009415722072675
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7309732925044394,
+      "sufficiency_ci": [
+        0.38469740626541515,
+        0.9614897483442661
+      ],
+      "necessity": 1.1105095625093615,
+      "necessity_ci": [
+        0.9861247772307327,
+        1.3320172971207997
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8172001736949246,
+      "sufficiency_ci": [
+        0.7919908604189031,
+        0.8412795801898637
+      ],
+      "necessity": 0.9910993729206118,
+      "necessity_ci": [
+        0.9858876535872874,
+        0.9965557875769622
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.8210409755751045,
+      "sufficiency_ci": [
+        0.8175677646450373,
+        0.8243952338163854
+      ],
+      "necessity": 0.8553046625786399,
+      "necessity_ci": [
+        0.8445105455550252,
+        0.8658409570194588
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7976454399889409,
+      "sufficiency_ci": [
+        0.7683388422620901,
+        0.824517115328392
+      ],
+      "necessity": 1.0014815214932296,
+      "necessity_ci": [
+        0.9902526817715563,
+        1.0120789036495057
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "01",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7907961212249631,
+      "sufficiency_ci": [
+        0.7613440231443366,
+        0.8180692038568029
+      ],
+      "necessity": 1.008503885340083,
+      "necessity_ci": [
+        0.9938043790779727,
+        1.0229316580626648
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.2770496764612145,
+      "sufficiency_ci": [
+        0.7700033772045681,
+        2.0239455652358327
+      ],
+      "necessity": 5.661242926498081,
+      "necessity_ci": [
+        -3.8461600594120995,
+        20.135726955348563
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.22620883625860094,
+      "sufficiency_ci": [
+        -0.14069014487470932,
+        0.8627775752641491
+      ],
+      "necessity": 1.956748917113214,
+      "necessity_ci": [
+        1.4761612776661401,
+        2.3696719876743906
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7509813031718631,
+      "sufficiency_ci": [
+        -0.3294568428530572,
+        1.4965469195062475
+      ],
+      "necessity": -2.376937046800808,
+      "necessity_ci": [
+        -18.000466685908407,
+        6.8865838931356205
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.3225386435530988,
+      "sufficiency_ci": [
+        0.757729859770275,
+        2.210108392398573
+      ],
+      "necessity": 7.11698886645263,
+      "necessity_ci": [
+        2.951997307053494,
+        12.954143605261619
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8739556729275261,
+      "sufficiency_ci": [
+        0.6971766326995666,
+        1.0295676938810672
+      ],
+      "necessity": 0.3968666934622885,
+      "necessity_ci": [
+        -0.19569158698042594,
+        0.9867877493321706
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.08292171766671107,
+      "sufficiency_ci": [
+        -0.21645401937062334,
+        0.05751310559028679
+      ],
+      "necessity": 0.9819163644983671,
+      "necessity_ci": [
+        0.9487461499665356,
+        1.0110943438180142
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.965444260934054,
+      "sufficiency_ci": [
+        -0.20281145995467614,
+        2.0695033912442686
+      ],
+      "necessity": 0.8777267224641463,
+      "necessity_ci": [
+        -2.0162675684459055,
+        3.7838573853138966
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.23637259101073446,
+      "sufficiency_ci": [
+        -1.088399462075385,
+        1.0933047441479926
+      ],
+      "necessity": -0.37515341050891743,
+      "necessity_ci": [
+        -4.327021589788476,
+        2.8427906469782123
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8931353747307952,
+      "sufficiency_ci": [
+        0.8699551770660437,
+        0.9133128522103692
+      ],
+      "necessity": 60.12588202466836,
+      "necessity_ci": [
+        47.752932273669394,
+        75.58829715856406
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2536055115056025,
+      "sufficiency_ci": [
+        0.23051465791759407,
+        0.2761516308930401
+      ],
+      "necessity": 6.519018980245195,
+      "necessity_ci": [
+        6.38512873472704,
+        6.662582278833575
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8015723508623669,
+      "sufficiency_ci": [
+        0.7544279550699758,
+        0.8407733093811747
+      ],
+      "necessity": 127.46446334206257,
+      "necessity_ci": [
+        99.5401732712025,
+        160.1497852526668
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7858017665364826,
+      "sufficiency_ci": [
+        0.7354605859155217,
+        0.8304733991380543
+      ],
+      "necessity": 114.60231924795457,
+      "necessity_ci": [
+        87.51922051486207,
+        146.69217112039357
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.7454608757442626,
+      "sufficiency_ci": [
+        -0.477974151524798,
+        1.766786464866839
+      ],
+      "necessity": 0.9553626666501713,
+      "necessity_ci": [
+        0.8979583077605222,
+        1.0004055097729754
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.23268890266208508,
+      "sufficiency_ci": [
+        -1.4635884602830864,
+        0.6154015813139392
+      ],
+      "necessity": 1.4529383783932084,
+      "necessity_ci": [
+        0.894776572301117,
+        2.135006048431859
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.334421732078551,
+      "sufficiency_ci": [
+        0.8804902566160789,
+        1.7853873930251802
+      ],
+      "necessity": 0.9345758572337596,
+      "necessity_ci": [
+        0.8634073288255527,
+        1.0005386002167578
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9680553592181356,
+      "sufficiency_ci": [
+        0.5262698490576746,
+        1.3880359160336166
+      ],
+      "necessity": 0.9385801642538817,
+      "necessity_ci": [
+        0.8412986705247031,
+        1.0217397821747918
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9549175332454929,
+      "sufficiency_ci": [
+        0.746749195153947,
+        1.1776375878130614
+      ],
+      "necessity": 0.9771207040278659,
+      "necessity_ci": [
+        0.9564295562660662,
+        0.9949134918036514
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.006808069581312945,
+      "sufficiency_ci": [
+        -0.04087820663890854,
+        0.05269337432032586
+      ],
+      "necessity": 1.0000059549187137,
+      "necessity_ci": [
+        1.0000007498820684,
+        1.000015255437866
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.4175963743181537,
+      "sufficiency_ci": [
+        0.9596967131040802,
+        2.156984448743765
+      ],
+      "necessity": 0.9462619279779985,
+      "necessity_ci": [
+        0.8705424548752257,
+        1.0267296605359904
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.34620871345010895,
+      "sufficiency_ci": [
+        -2.5521944552011813,
+        3.2114090988555652
+      ],
+      "necessity": 1.078001070066932,
+      "necessity_ci": [
+        -0.004618607193440143,
+        2.3167248584802214
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.790050151386962,
+      "sufficiency_ci": [
+        0.7598042232943157,
+        0.8172708587247726
+      ],
+      "necessity": 0.9817187879820071,
+      "necessity_ci": [
+        0.9744946771096429,
+        0.9886428828586254
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.823474613184587,
+      "sufficiency_ci": [
+        0.8201894296852431,
+        0.8269402511697209
+      ],
+      "necessity": 0.8600170108676769,
+      "necessity_ci": [
+        0.8498495908170991,
+        0.87012787495555
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.6719046864336623,
+      "sufficiency_ci": [
+        0.5765167063581816,
+        0.7464127517378827
+      ],
+      "necessity": 0.9575795975569105,
+      "necessity_ci": [
+        0.9336048568660923,
+        0.9826960287881317
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "greater_than",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "random",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.6823440752379475,
+      "sufficiency_ci": [
+        0.5860851836983032,
+        0.7532125821776792
+      ],
+      "necessity": 0.9737003486084034,
+      "necessity_ci": [
+        0.947639050091311,
+        1.0004986339562572
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0156437274930916,
+      "sufficiency_ci": [
+        0.9760448848152011,
+        1.0552061971208953
+      ],
+      "necessity": 1.2469778293390754,
+      "necessity_ci": [
+        1.154779673774019,
+        1.3469635221289953
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.25374175022426865,
+      "sufficiency_ci": [
+        0.20122844553944882,
+        0.3049768259588241
+      ],
+      "necessity": 0.8944973808291568,
+      "necessity_ci": [
+        0.7674502748978121,
+        1.027220337877221
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.1018692954610176,
+      "sufficiency_ci": [
+        1.00880742604445,
+        1.214982630825555
+      ],
+      "necessity": 1.0244524623229896,
+      "necessity_ci": [
+        0.8998942274137302,
+        1.149711818159968
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.111717246655358,
+      "sufficiency_ci": [
+        1.0005620654118739,
+        1.236341525943488
+      ],
+      "necessity": 0.9641402568574516,
+      "necessity_ci": [
+        0.8167544936129978,
+        1.1139170762273922
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.041894858254239,
+      "sufficiency_ci": [
+        0.9477568011647136,
+        1.1583905013968825
+      ],
+      "necessity": 0.5423187496165097,
+      "necessity_ci": [
+        0.44358095643174233,
+        0.6592906942209942
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.11378608078524738,
+      "sufficiency_ci": [
+        0.046103118936155034,
+        0.18968602279184835
+      ],
+      "necessity": 0.9340224369773253,
+      "necessity_ci": [
+        0.8823997918224952,
+        0.975579985101059
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.439899273833854,
+      "sufficiency_ci": [
+        1.1715224287502997,
+        1.795055204059347
+      ],
+      "necessity": 0.8975458825533136,
+      "necessity_ci": [
+        0.8262765574710357,
+        0.9551142935971857
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 2.487343400907172,
+      "sufficiency_ci": [
+        1.2129053016883704,
+        4.307428443753836
+      ],
+      "necessity": 1.0640046999320238,
+      "necessity_ci": [
+        0.885102987270729,
+        1.3164242366995766
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9329383138312133,
+      "sufficiency_ci": [
+        0.9190263204676676,
+        0.9454220946329984
+      ],
+      "necessity": 3.730754423495653,
+      "necessity_ci": [
+        3.390383671593993,
+        4.0970102618227076
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2413902725336274,
+      "sufficiency_ci": [
+        0.19470223135875836,
+        0.28856028495103714
+      ],
+      "necessity": 4.991179134474704,
+      "necessity_ci": [
+        4.642936638459206,
+        5.323604593038845
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8099505046577119,
+      "sufficiency_ci": [
+        0.7285985696449485,
+        0.8740728029799018
+      ],
+      "necessity": 6.094359741357124,
+      "necessity_ci": [
+        5.408091560498367,
+        6.994064344341316
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8461803929002895,
+      "sufficiency_ci": [
+        0.8038311119295389,
+        0.8819103739728293
+      ],
+      "necessity": 4.6294232137671845,
+      "necessity_ci": [
+        4.103729842625566,
+        5.260200538020801
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.897996271175103,
+      "sufficiency_ci": [
+        0.8411370429455073,
+        0.9499992085890503
+      ],
+      "necessity": 0.9964060688864738,
+      "necessity_ci": [
+        0.9914474296507882,
+        1.0015690494562914
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.8566703333433476,
+      "sufficiency_ci": [
+        0.19894393881077274,
+        1.620436089431311
+      ],
+      "necessity": 0.9142076500198146,
+      "necessity_ci": [
+        0.44748469025752946,
+        1.333734611736629
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.9907591950602872,
+      "sufficiency_ci": [
+        0.8977941522695897,
+        1.0865435071814724
+      ],
+      "necessity": 1.0159108467417277,
+      "necessity_ci": [
+        0.9954920131109884,
+        1.035204285373795
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9711063788686582,
+      "sufficiency_ci": [
+        0.827668481034108,
+        1.121170079439865
+      ],
+      "necessity": 1.001582979619071,
+      "necessity_ci": [
+        0.9652265793432095,
+        1.034452445549595
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8394625641066024,
+      "sufficiency_ci": [
+        0.7526048150449359,
+        0.9237753430692615
+      ],
+      "necessity": 0.9935020466002515,
+      "necessity_ci": [
+        0.9726985114754484,
+        1.0152246532968483
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.04547524075204892,
+      "sufficiency_ci": [
+        -0.13965069955931678,
+        0.0039002289678350113
+      ],
+      "necessity": 1.0002366029933145,
+      "necessity_ci": [
+        0.9998998955721174,
+        1.0008296968981243
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 2.5618206489753512,
+      "sufficiency_ci": [
+        1.219227876989658,
+        4.849536270191393
+      ],
+      "necessity": 1.0874095421000647,
+      "necessity_ci": [
+        1.0371257964132625,
+        1.1471172914741217
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.6831157527173137,
+      "sufficiency_ci": [
+        -4.463087057904509,
+        4.885320569325634
+      ],
+      "necessity": 0.9928535336460728,
+      "necessity_ci": [
+        0.9468662772090906,
+        1.0360430583635554
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8599814549046532,
+      "sufficiency_ci": [
+        0.8295939767180048,
+        0.8873311534655342
+      ],
+      "necessity": 0.9941256671372833,
+      "necessity_ci": [
+        0.9856210295189146,
+        1.0021213674324247
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.6539558639023211,
+      "sufficiency_ci": [
+        0.6329155551634197,
+        0.6733817224432113
+      ],
+      "necessity": 0.7424139320124301,
+      "necessity_ci": [
+        0.7208167817350059,
+        0.7657980459337926
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7646764142326323,
+      "sufficiency_ci": [
+        0.7000713940712445,
+        0.8163548229880224
+      ],
+      "necessity": 0.9309691430533285,
+      "necessity_ci": [
+        0.9066310334913749,
+        0.9592849308412565
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7174541987690278,
+      "sufficiency_ci": [
+        0.6604181793819537,
+        0.7669870530446748
+      ],
+      "necessity": 1.0345014992487027,
+      "necessity_ci": [
+        1.0060941138386257,
+        1.0641456158865834
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0540117592300624,
+      "sufficiency_ci": [
+        1.0053745161230496,
+        1.102594945434355
+      ],
+      "necessity": 1.1382714715615385,
+      "necessity_ci": [
+        0.9855745338158532,
+        1.3177536989876208
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2994377925615636,
+      "sufficiency_ci": [
+        0.24829051125520726,
+        0.3520086750742827
+      ],
+      "necessity": 1.0654872979891639,
+      "necessity_ci": [
+        0.9242054057352616,
+        1.2203664560619178
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.0934747424330005,
+      "sufficiency_ci": [
+        1.0144222918846184,
+        1.1793374828883687
+      ],
+      "necessity": 1.1452596341668257,
+      "necessity_ci": [
+        0.9904077795106102,
+        1.3031992318181496
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.681727552444801,
+      "sufficiency_ci": [
+        0.1021394916355424,
+        1.0867018532116481
+      ],
+      "necessity": 1.0289574728538928,
+      "necessity_ci": [
+        0.6599955748785239,
+        1.2945224285900891
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.31519914674964,
+      "sufficiency_ci": [
+        1.0874767418018836,
+        1.5843045550263943
+      ],
+      "necessity": 0.970287703095082,
+      "necessity_ci": [
+        0.9338975780687053,
+        0.9974314439407418
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.26926331395002556,
+      "sufficiency_ci": [
+        0.0749876351163656,
+        0.5696196856174882
+      ],
+      "necessity": 0.9383124705865097,
+      "necessity_ci": [
+        0.8458843221991384,
+        0.995381958364197
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.3655616160058766,
+      "sufficiency_ci": [
+        1.1232441943547864,
+        1.6232831931192213
+      ],
+      "necessity": 0.985321860251963,
+      "necessity_ci": [
+        0.9316491459478251,
+        1.0404408361346282
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.4506250937154053,
+      "sufficiency_ci": [
+        1.0990740240839203,
+        1.8535018195804422
+      ],
+      "necessity": 0.9193139734321807,
+      "necessity_ci": [
+        0.8014828550250999,
+        1.0001975241050978
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9142874560451695,
+      "sufficiency_ci": [
+        0.8821838157376253,
+        0.9377464713281599
+      ],
+      "necessity": 4.080121491443129,
+      "necessity_ci": [
+        3.6796918556576372,
+        4.564159170659811
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.28176599416428627,
+      "sufficiency_ci": [
+        0.2328590780168028,
+        0.3269836131871409
+      ],
+      "necessity": 4.803193980810618,
+      "necessity_ci": [
+        4.507669460337041,
+        5.1359601389968645
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8558264170087896,
+      "sufficiency_ci": [
+        0.8180643669624823,
+        0.8887032111581057
+      ],
+      "necessity": 6.462911289991556,
+      "necessity_ci": [
+        5.619302089315686,
+        7.506353835601897
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8619083299646888,
+      "sufficiency_ci": [
+        0.833610842142582,
+        0.8879202302131995
+      ],
+      "necessity": 4.949355112731043,
+      "necessity_ci": [
+        4.29758453148326,
+        5.660069471540499
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8871097413288423,
+      "sufficiency_ci": [
+        0.8047396852141985,
+        0.9776098320744764
+      ],
+      "necessity": 0.9964912576032992,
+      "necessity_ci": [
+        0.9871293985538248,
+        1.0057551872436645
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.5597520524936692,
+      "sufficiency_ci": [
+        -0.12859338236567833,
+        1.3698943961348564
+      ],
+      "necessity": 1.9268967852104122,
+      "necessity_ci": [
+        0.9722434503667156,
+        3.359769817733584
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.0101861565743906,
+      "sufficiency_ci": [
+        0.899388745091484,
+        1.1446630274876703
+      ],
+      "necessity": 0.9658391767615025,
+      "necessity_ci": [
+        0.9112823620782601,
+        1.0054221636310474
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9995753657444748,
+      "sufficiency_ci": [
+        0.8787756264093354,
+        1.1292202389769177
+      ],
+      "necessity": 0.9853770589953939,
+      "necessity_ci": [
+        0.9497510575969952,
+        1.0175350957410922
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9477328007372483,
+      "sufficiency_ci": [
+        0.643113041656813,
+        1.4030506300170233
+      ],
+      "necessity": 1.0014318214778433,
+      "necessity_ci": [
+        0.9995902057853284,
+        1.0037658709430914
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.0037525035161188117,
+      "sufficiency_ci": [
+        -0.13073490627576106,
+        0.09833241762175224
+      ],
+      "necessity": 0.9646292728359227,
+      "necessity_ci": [
+        0.8930635587651419,
+        1.0008212662766327
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 2.6113268283627806,
+      "sufficiency_ci": [
+        1.2598013918549333,
+        4.655835495111767
+      ],
+      "necessity": 1.0115801149578028,
+      "necessity_ci": [
+        0.9692729738549025,
+        1.0498304249305905
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 2.6182578082734715,
+      "sufficiency_ci": [
+        1.2116952318527299,
+        4.584988051048818
+      ],
+      "necessity": 0.9858076484290367,
+      "necessity_ci": [
+        0.901350600786007,
+        1.049217245043529
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.858951230748672,
+      "sufficiency_ci": [
+        0.8178878299242162,
+        0.8920388038882865
+      ],
+      "necessity": 0.9917577407060401,
+      "necessity_ci": [
+        0.9800516870624955,
+        1.0018372607132044
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.6524038005954899,
+      "sufficiency_ci": [
+        0.6258822756468995,
+        0.6762757160264944
+      ],
+      "necessity": 0.7328172698106209,
+      "necessity_ci": [
+        0.7097465082609099,
+        0.7578252766141947
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.7929384433697036,
+      "sufficiency_ci": [
+        0.7561029424729095,
+        0.8254016266896514
+      ],
+      "necessity": 0.8924013338464858,
+      "necessity_ci": [
+        0.8595515766984756,
+        0.925819219686481
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "canonical",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7534359747685861,
+      "sufficiency_ci": [
+        0.7169172285352828,
+        0.7892953833548314
+      ],
+      "necessity": 0.9965471483517458,
+      "necessity_ci": [
+        0.9665090255575516,
+        1.0283426571317136
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0357906511172417,
+      "sufficiency_ci": [
+        1.005418070975938,
+        1.067335451474023
+      ],
+      "necessity": 1.2231050447424463,
+      "necessity_ci": [
+        1.140114428686202,
+        1.3073307470616409
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.20698541056694977,
+      "sufficiency_ci": [
+        0.16746069896189447,
+        0.25138830479897034
+      ],
+      "necessity": 0.9347473708768583,
+      "necessity_ci": [
+        0.8273181158130718,
+        1.0472342146650793
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.0925334412955545,
+      "sufficiency_ci": [
+        1.019046453249521,
+        1.1672419221484898
+      ],
+      "necessity": 1.018930612942621,
+      "necessity_ci": [
+        0.8942861266516358,
+        1.1353735826309803
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.4190262059040983,
+      "sufficiency_ci": [
+        0.9667823618054493,
+        2.2458845211787297
+      ],
+      "necessity": 0.2155571760402295,
+      "necessity_ci": [
+        -1.3501397149841532,
+        1.0668610814476995
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0130151446037496,
+      "sufficiency_ci": [
+        0.942305702814954,
+        1.0845176169620774
+      ],
+      "necessity": 0.5412030011464696,
+      "necessity_ci": [
+        0.4504631657876497,
+        0.6408746241271498
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.060935951571398576,
+      "sufficiency_ci": [
+        0.028165214237782336,
+        0.0938012179229861
+      ],
+      "necessity": 0.9538218364824663,
+      "necessity_ci": [
+        0.9203787211692352,
+        0.9863194453474793
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.3135025442313308,
+      "sufficiency_ci": [
+        1.1140107613242314,
+        1.5514540026624735
+      ],
+      "necessity": 0.8838462263982625,
+      "necessity_ci": [
+        0.8124239155386929,
+        0.9526333778034384
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.360037772173864,
+      "sufficiency_ci": [
+        0.9470226870065347,
+        1.9236904972026063
+      ],
+      "necessity": 0.9354976697517308,
+      "necessity_ci": [
+        0.6933578330047983,
+        1.0987473558979883
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9380634258555584,
+      "sufficiency_ci": [
+        0.9225169383737017,
+        0.9522268363197485
+      ],
+      "necessity": 3.324568307789536,
+      "necessity_ci": [
+        3.051394137713796,
+        3.589726606721565
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.22529190661591744,
+      "sufficiency_ci": [
+        0.17503358693206217,
+        0.2769928254934837
+      ],
+      "necessity": 4.740729535505438,
+      "necessity_ci": [
+        4.410503735070945,
+        5.085409636754247
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8537384727508747,
+      "sufficiency_ci": [
+        0.8164113908831299,
+        0.8874114197919194
+      ],
+      "necessity": 5.673981996347163,
+      "necessity_ci": [
+        5.175581886922115,
+        6.216043103256478
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.8399515410988327,
+      "sufficiency_ci": [
+        0.7945460453351523,
+        0.8791406441147057
+      ],
+      "necessity": 4.802854468762245,
+      "necessity_ci": [
+        3.915025808802596,
+        5.919709519991502
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9169999191418885,
+      "sufficiency_ci": [
+        0.8649254545856653,
+        0.9697275603881059
+      ],
+      "necessity": 1.0012115093824079,
+      "necessity_ci": [
+        0.9977505913394625,
+        1.0048382942032508
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.592858366551541,
+      "sufficiency_ci": [
+        0.2480114830288776,
+        0.987514116537899
+      ],
+      "necessity": 0.8698186310014195,
+      "necessity_ci": [
+        0.5009421239560379,
+        1.2118913632058297
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.0073965566644478,
+      "sufficiency_ci": [
+        0.9247716946471316,
+        1.0941451295455173
+      ],
+      "necessity": 1.0184487045531183,
+      "necessity_ci": [
+        1.0023116896672806,
+        1.0347215954526754
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.0311251292036516,
+      "sufficiency_ci": [
+        0.8031031123185106,
+        1.3453530688950197
+      ],
+      "necessity": 0.9811545444076858,
+      "necessity_ci": [
+        0.922906344039042,
+        1.024829218264609
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8553279506202071,
+      "sufficiency_ci": [
+        0.7737766229446118,
+        0.9385672709805825
+      ],
+      "necessity": 0.9978022123803693,
+      "necessity_ci": [
+        0.9753600215757807,
+        1.0224419768985258
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.028596095935241497,
+      "sufficiency_ci": [
+        -0.08614433676275182,
+        0.001510382320564921
+      ],
+      "necessity": 0.9996710757639365,
+      "necessity_ci": [
+        0.9990074605636866,
+        1.0000055546687532
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 2.1993413175185763,
+      "sufficiency_ci": [
+        1.3639768610667444,
+        3.218782560066043
+      ],
+      "necessity": 1.1010716222036991,
+      "necessity_ci": [
+        0.9911800153980151,
+        1.2446084831794515
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 2.415302148360357,
+      "sufficiency_ci": [
+        1.0111141702295945,
+        4.382142282976205
+      ],
+      "necessity": 1.0447030647493116,
+      "necessity_ci": [
+        0.9606421936505494,
+        1.168117352334613
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8704702913851765,
+      "sufficiency_ci": [
+        0.838512053830611,
+        0.9002183404242579
+      ],
+      "necessity": 1.0036474792462946,
+      "necessity_ci": [
+        0.9949762842016078,
+        1.0129845561846826
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.6387712508986033,
+      "sufficiency_ci": [
+        0.6154296119638691,
+        0.6618979794864749
+      ],
+      "necessity": 0.7644039063728584,
+      "necessity_ci": [
+        0.7371214438388003,
+        0.7918889356207048
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.8228077449760407,
+      "sufficiency_ci": [
+        0.7836459031800579,
+        0.8566758375835434
+      ],
+      "necessity": 0.9513203640423107,
+      "necessity_ci": [
+        0.9013435639259384,
+        1.0034626666746187
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "letter",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.7598695227194721,
+      "sufficiency_ci": [
+        0.7127078909083926,
+        0.8024252650861813
+      ],
+      "necessity": 1.0311754402648494,
+      "necessity_ci": [
+        0.998060627480859,
+        1.0653529379726574
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.0262676084059676,
+      "sufficiency_ci": [
+        0.9723621811905289,
+        1.077038050921254
+      ],
+      "necessity": 1.074477638933325,
+      "necessity_ci": [
+        0.9563336168912214,
+        1.1907484224645741
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2603243547483336,
+      "sufficiency_ci": [
+        0.21732562147315557,
+        0.3055709578627755
+      ],
+      "necessity": 1.0433708376871897,
+      "necessity_ci": [
+        0.9340847633806812,
+        1.1573666904573503
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.1246817299783307,
+      "sufficiency_ci": [
+        1.0266971343666258,
+        1.2386303278112678
+      ],
+      "necessity": 1.0826609922656865,
+      "necessity_ci": [
+        0.9391468221418885,
+        1.2290205895408424
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.9779939742981639,
+      "sufficiency_ci": [
+        0.7336887425148011,
+        1.1786826679563045
+      ],
+      "necessity": 1.1328940355125519,
+      "necessity_ci": [
+        0.9592073791191599,
+        1.3272337374505703
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.6369413472882153,
+      "sufficiency_ci": [
+        1.1124491823424087,
+        2.5963711940042113
+      ],
+      "necessity": 0.975709613711098,
+      "necessity_ci": [
+        0.9403225180862389,
+        0.9990990993428963
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.08266530390878284,
+      "sufficiency_ci": [
+        0.04461537043171881,
+        0.13524969763763894
+      ],
+      "necessity": 0.9847096581722541,
+      "necessity_ci": [
+        0.9657403841506347,
+        1.0015643116534927
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.6118240536495834,
+      "sufficiency_ci": [
+        1.2181369442725944,
+        2.143086795644782
+      ],
+      "necessity": 1.1384044390375312,
+      "necessity_ci": [
+        0.9842116640841978,
+        1.370383531901884
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.9405435130536053,
+      "sufficiency_ci": [
+        1.2997600448755955,
+        2.8503204516889245
+      ],
+      "necessity": 0.9472965502335686,
+      "necessity_ci": [
+        0.8012482212788387,
+        1.0379179276466517
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.9081364881710436,
+      "sufficiency_ci": [
+        0.8720122517370998,
+        0.9346654510731405
+      ],
+      "necessity": 3.7770162722496945,
+      "necessity_ci": [
+        3.1638966448855577,
+        4.493712359028005
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2631788465638241,
+      "sufficiency_ci": [
+        0.21309975853890795,
+        0.31225224213574776
+      ],
+      "necessity": 4.471278275968682,
+      "necessity_ci": [
+        4.145366286313571,
+        4.8600954972534405
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.788725253048164,
+      "sufficiency_ci": [
+        0.6635399610505042,
+        0.8776011747427812
+      ],
+      "necessity": 7.578644796650856,
+      "necessity_ci": [
+        5.198015284916886,
+        10.832927313629392
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_only",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.80495662576958,
+      "sufficiency_ci": [
+        0.7243292275368742,
+        0.8683115829981858
+      ],
+      "necessity": 4.6074787502887435,
+      "necessity_ci": [
+        3.894630159261521,
+        5.419625149562612
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8726573285096765,
+      "sufficiency_ci": [
+        0.7946699379098144,
+        0.9427659450814381
+      ],
+      "necessity": 1.004867677646808,
+      "necessity_ci": [
+        0.9979811138766977,
+        1.011935382780015
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.2271937176601586,
+      "sufficiency_ci": [
+        -0.03887724425438395,
+        0.4880262932705915
+      ],
+      "necessity": 1.3032059369569329,
+      "necessity_ci": [
+        0.9956716860409831,
+        1.6607299452934694
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 1.044801799145578,
+      "sufficiency_ci": [
+        0.9486965016737177,
+        1.1451333205702268
+      ],
+      "necessity": 0.9903216479072003,
+      "necessity_ci": [
+        0.9707539371711932,
+        1.0096737975717827
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "logit_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 1.0667024864718266,
+      "sufficiency_ci": [
+        0.9132984895384855,
+        1.2487299709173885
+      ],
+      "necessity": 0.97247445432106,
+      "necessity_ci": [
+        0.926658087856918,
+        1.0067014809584958
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 1.134130282625638,
+      "sufficiency_ci": [
+        0.6779205382571563,
+        1.9471500227175522
+      ],
+      "necessity": 0.9985552896752056,
+      "necessity_ci": [
+        0.994482084239991,
+        1.0010816539193657
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": -0.026105877823126754,
+      "sufficiency_ci": [
+        -0.08333180942683274,
+        0.0031958424198288327
+      ],
+      "necessity": 0.9987380200330819,
+      "necessity_ci": [
+        0.9962154398821044,
+        0.9999998271423169
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 3.6663898574376472,
+      "sufficiency_ci": [
+        1.6942295073791114,
+        6.951080463512798
+      ],
+      "necessity": 1.097811374538849,
+      "necessity_ci": [
+        0.9950954572098688,
+        1.2876403130107517
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "prob_diff",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 5.3216329613640845,
+      "sufficiency_ci": [
+        2.1339461522488836,
+        9.502481439278329
+      ],
+      "necessity": 1.0169295260241136,
+      "necessity_ci": [
+        0.9952559412557134,
+        1.04947441254378
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "patch",
+      "n": 64,
+      "sufficiency": 0.8515884722205354,
+      "sufficiency_ci": [
+        0.8087503457971121,
+        0.8858710254360557
+      ],
+      "necessity": 1.0078886419991622,
+      "necessity_ci": [
+        0.9986045572679628,
+        1.0159798685918624
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "zero",
+      "n": 64,
+      "sufficiency": 0.63862898474341,
+      "sufficiency_ci": [
+        0.6136874492355603,
+        0.6638274244620539
+      ],
+      "necessity": 0.7293349883539597,
+      "necessity_ci": [
+        0.6959510590240633,
+        0.7630063417081985
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "mean",
+      "n": 64,
+      "sufficiency": 0.6852105833795138,
+      "sufficiency_ci": [
+        0.46363536763686175,
+        0.8394923032868752
+      ],
+      "necessity": 0.9255194212006826,
+      "necessity_ci": [
+        0.881494045900533,
+        0.9713907655905684
+      ]
+    },
+    {
+      "model": "pythia-160m",
+      "task": "acronym",
+      "circuit": "eap_ig_top8",
+      "template_set": "paraphrase",
+      "corruption": "shuffle",
+      "scope": "heads_and_mlps",
+      "metric": "kl",
+      "ablation": "resample",
+      "n": 64,
+      "sufficiency": 0.6189415547388175,
+      "sufficiency_ci": [
+        0.39994386034936014,
+        0.775032443742012
+      ],
+      "necessity": 0.9888948848819573,
+      "necessity_ci": [
+        0.9487045331926551,
+        1.0287308271358582
+      ]
+    }
+  ],
+  "viability": [
+    {
+      "task": "ioi/swap",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 0.984375,
+      "mean_logit_diff": 4.53155905008316,
+      "mean_corrupt_logit_diff": -4.169439762830734,
+      "top1_rate": 0.84375,
+      "separation": 8.700998812913895,
+      "accuracy_answer_first": 0.9615384615384616,
+      "accuracy_answer_second": 1.0,
+      "n_answer_first": 26,
+      "n_answer_second": 38,
+      "answer_position_gap": 0.038461538461538436,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "swap"
+    },
+    {
+      "task": "ioi/abc",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 0.984375,
+      "mean_logit_diff": 4.53155905008316,
+      "mean_corrupt_logit_diff": 0.17165201902389526,
+      "top1_rate": 0.84375,
+      "separation": 4.359907031059265,
+      "accuracy_answer_first": 0.9615384615384616,
+      "accuracy_answer_second": 1.0,
+      "n_answer_first": 26,
+      "n_answer_second": 38,
+      "answer_position_gap": 0.038461538461538436,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "abc"
+    },
+    {
+      "task": "ioi/swap",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 0.984375,
+      "mean_logit_diff": 3.603836715221405,
+      "mean_corrupt_logit_diff": -3.3035740852355957,
+      "top1_rate": 0.625,
+      "separation": 6.907410800457001,
+      "accuracy_answer_first": 0.9615384615384616,
+      "accuracy_answer_second": 1.0,
+      "n_answer_first": 26,
+      "n_answer_second": 38,
+      "answer_position_gap": 0.038461538461538436,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "swap"
+    },
+    {
+      "task": "ioi/abc",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 0.984375,
+      "mean_logit_diff": 3.603836715221405,
+      "mean_corrupt_logit_diff": -0.03205785155296326,
+      "top1_rate": 0.625,
+      "separation": 3.6358945667743683,
+      "accuracy_answer_first": 0.9615384615384616,
+      "accuracy_answer_second": 1.0,
+      "n_answer_first": 26,
+      "n_answer_second": 38,
+      "answer_position_gap": 0.038461538461538436,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "abc"
+    },
+    {
+      "task": "greater_than/01",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 4.553790241479874,
+      "mean_corrupt_logit_diff": -0.9942367374897003,
+      "top1_rate": 0.0,
+      "separation": 5.548026978969574,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "01"
+    },
+    {
+      "task": "greater_than/random",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 0.984375,
+      "mean_logit_diff": 4.559199184179306,
+      "mean_corrupt_logit_diff": 2.6640527844429016,
+      "top1_rate": 0.03125,
+      "separation": 1.8951463997364044,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "random"
+    },
+    {
+      "task": "greater_than/01",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 3.8599756062030792,
+      "mean_corrupt_logit_diff": 0.4551209509372711,
+      "top1_rate": 0.0,
+      "separation": 3.404854655265808,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "01"
+    },
+    {
+      "task": "greater_than/random",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 3.3944161534309387,
+      "mean_corrupt_logit_diff": 2.4548589289188385,
+      "top1_rate": 0.015625,
+      "separation": 0.9395572245121002,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "random"
+    },
+    {
+      "task": "acronym/letter",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 7.580582797527313,
+      "mean_corrupt_logit_diff": -8.148533463478088,
+      "top1_rate": 0.578125,
+      "separation": 15.729116261005402,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "letter"
+    },
+    {
+      "task": "acronym/shuffle",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 7.892931431531906,
+      "mean_corrupt_logit_diff": 0.2605629414319992,
+      "top1_rate": 0.5,
+      "separation": 7.632368490099907,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "canonical",
+      "corruption": "shuffle"
+    },
+    {
+      "task": "acronym/letter",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 8.519195050001144,
+      "mean_corrupt_logit_diff": -8.753328919410706,
+      "top1_rate": 0.609375,
+      "separation": 17.27252396941185,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "letter"
+    },
+    {
+      "task": "acronym/shuffle",
+      "model": "pythia-160m",
+      "n_pairs": 64,
+      "accuracy": 1.0,
+      "mean_logit_diff": 8.943798586726189,
+      "mean_corrupt_logit_diff": 0.08151282370090485,
+      "top1_rate": 0.578125,
+      "separation": 8.862285763025284,
+      "accuracy_answer_first": null,
+      "accuracy_answer_second": null,
+      "n_answer_first": 0,
+      "n_answer_second": 0,
+      "answer_position_gap": null,
+      "position_confounded": false,
+      "usable": true,
+      "template_set": "paraphrase",
+      "corruption": "shuffle"
+    }
+  ]
+}

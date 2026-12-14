@@ -1,0 +1,30 @@
+# Glass Box — recorded direct dependency pins for reproducing the paper.
+#
+# Use the current uv.lock for the app and reserve these older versions for an
+# isolated reproduction environment. Transitive versions are resolved at
+# install time.
+#
+#   python -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements-lock.txt
+#
+# Python 3.11.12
+# Platform: macOS (Apple Silicon, MPS backend), 8 GB
+# Captured: 2026-07-26
+
+torch==2.7.1
+transformer-lens==3.3.0
+sae-lens==6.44.2
+transformers==5.10.2
+numpy==1.26.4
+matplotlib==3.10.3
+
+fastapi==0.139.0
+uvicorn==0.49.0
+pydantic==2.13.4
+
+langgraph==1.2.9
+langchain-anthropic==1.5.2
+langchain-core==1.5.1
+anthropic==0.120.0
+
+pytest==9.1.1
